@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Transport Details</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f6f7fb; }
+    .detail-card { margin: 30px auto; max-width: 1000px; }
+    .hero-img { height: 420px; object-fit: cover; border-bottom-left-radius: .5rem; border-bottom-right-radius: .5rem; }
+    .amenity { margin-right: 10px; }
+    .small-muted { font-size: 0.9rem; color:#6b7280; }
+    .rating-star { color: #f59e0b; }
+    .button{
+  display: inline-block;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.3s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+  </style>
+</head>
+<body>
+
+   <!-- Bootstrap Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm">
+  <div class="container">
+    
+    <!-- Brand -->
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="images/travel logo.png" alt="Logo" style="width: 75px;">
+    </a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="destinations.html">Destinations</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="tours.html">Tours</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="accommodations.html">Hotels</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="transport.html">Transport</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="feedback.html">Feedback</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="chat.html">ChatBot</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+      </ul>
+      <a href="tripplanner.html" class="btn-secondary">Trip Planner</a>
+
+    </div>
+  </div>
+</nav>
+
+  <div class="container py-4">
+    <a href="transport.html" class="button mb-3"> Back to transports</a>
+
+    <div id="detailContainer" class="detail-card"></div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="bookingModalLabel">Book Transport</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="bookingForm">
+            <div class="mb-3">
+              <label class="form-label">Your name</label>
+              <input type="text" id="bookerName" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Date</label>
+              <input type="date" id="bookDate" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Seats / Passengers</label>
+              <input type="number" id="bookSeats" class="form-control" min="1" value="1" required>
+            </div>
+            <div class="mb-3 small-muted">
+              Price per seat: <strong id="modalPrice">0</strong>
+            </div>
+            <div class="mb-3">
+              <div class="alert alert-info" id="bookingSummary">Total: <strong id="bookingTotal">0</strong></div>
+            </div>
+            <button type="submit" class="button w-100">Confirm Booking</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- Scroll to top -->
+  <button id="scrollTopBtn" onclick="scrollToTop()" class="btn btn-primary rounded-circle shadow">
+    ⬆
+  </button>
+   <!-- Footer Start -->
+<footer class=" text-white mt-5">
+  <div class="container py-5">
+
+    <div class="row text-center text-md-start align-items-start mb-4">
+      
+      <!-- Logo -->
+      <div class="col-md-4 mb-4">
+        <img src="images/travel logo.png" alt="WanderNest Logo" class="img-fluid" style="max-height: 200px;">
+      </div>
+
+      <!-- About -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase fw-semibold mb-3 text-dark">About WanderNest</h5>
+        <p>
+          WanderNest is your go-to travel agency for unforgettable getaways. 
+          From scenic escapes to city adventures, we plan every detail so you 
+          can travel stress-free and create lasting memories.
+        </p>
+        <p class="mt-2"><strong>Shop Timing:</strong> Mon - Sat: 10:00 AM - 9:00 PM</p>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase fw-semibold mb-3 text-dark">Contact Information</h5>
+        <p>📍 123 Market Street, Lahore, Pakistan</p>
+        <p>📞 +92 313 4589123</p>
+        <p>✉️ support@wandernest.com</p>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <div class="row text-center text-md-start">
+      
+      <!-- Customer Service -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Company</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+          <li><a href="#" class="text-white text-decoration-none">About</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Legal</h6>
+        <ul class="list-unstyled">
+          <li><a href="Transport.html" class="text-white text-decoration-none">Transport</a></li>
+          <li><a href="privacy.html" class="text-white text-decoration-none">Privacy Policy</a></li>
+                    <li><a href="sitemap.html" class="text-white text-decoration-none">SiteMap</a></li>
+
+        </ul>
+      </div>
+
+      <!-- Categories -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Explore</h6>
+        <ul class="list-unstyled">
+          <li><a href="destinations.html" class="text-white text-decoration-none">Destinations</a></li>
+          <li><a href="tours.html" class="text-white text-decoration-none">Tour</a></li>
+          <li><a href="accommodations.html" class="text-white text-decoration-none">Hotels</a></li>
+        </ul>
+      </div>
+
+      <!-- Connect -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Connect With Us</h6>
+        <ul class="list-unstyled">
+          <li><a href="mailto:support@wandernest.com" class="text-white text-decoration-none">Email: support@wandernest.com</a></li>
+          <li>Phone: +92 313 4589123</li>
+          <li>Facebook | Instagram | Twitter</li>
+          <li>Live Chat (10 AM - 9 PM)</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <div class="text-center">
+      <p class="mb-0 small">&copy; 2025 WanderNest. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+<!-- Footer End -->
+
+  <script>
+    // Full transports dataset - must match names used in listing's "View More"
+    const transports = [
+      // Pakistan
+      { id: 1, country: "Pakistan", name: "Daewoo Express", type: "Bus", price: 25, quality: 8, description: "Comfortable long-route buses with air conditioning and reclining seats. Great for overnight and daytime intercity travel.", image: "images/Daewoo Express.jpg", amenities: ["AC", "Recliner", "WiFi (limited)"], route: {from:"Karachi", to:"Lahore"}, schedule: [{day:"Daily", dep:"22:00", arr:"08:00", duration:"10h"}], stops:["Hyderabad","Moro","Sukkur"], operator: {name:"Daewoo Coach", contact:"+92 21 1234567", rating:4.1}, reviews: [{user:"Ali",rating:5,comment:"Very comfortable ride."}]},
+      { id: 2, country: "Pakistan", name: "Pakistan Railways", type: "Train", price: 15, quality: 6, description: "Public train service connecting major cities. Budget-friendly and reliable but timings may vary.", image: "images/Pakistan Railways.jpg", amenities: ["Sleeping Berth (select)", "AC (select)"], route: {from:"Lahore", to:"Peshawar"}, schedule: [{day:"Mon,Wed,Fri", dep:"08:00", arr:"20:00", duration:"12h"}], stops:["Gujranwala","Islamabad"], operator: {name:"Pakistan Railways", contact:"+92 51 7654321", rating:3.8}, reviews: [{user:"Sara",rating:4,comment:"Good value for money."}]},
+      { id: 3, country: "Pakistan", name: "Careem Ride", type: "Taxi", price: 10, quality: 9, description: "App-based taxi service. Fast pickups, cash/card payments, driver details provided before pickup.", image: "images/Careem Ride.jpg", amenities: ["AC","Card Payment"], route: {from:"Airport", to:"City Center"}, schedule: [{day:"Daily", dep:"Anytime", arr:"Depends", duration:"Varies"}], stops:[], operator: {name:"Careem", contact:"+92 300 0000000", rating:4.4}, reviews: [{user:"Bilal",rating:5,comment:"Convenient and safe."}]},
+
+      // Germany
+      { id: 4, country: "Germany", name: "ICE High-Speed Train", type: "Train", price: 50, quality: 8, description: "Premium train with meals and comfortable cabins — fast intercity service connecting capitals.", image: "images/ICE High-Speed Train.jpg", amenities: ["Meals","AC cabins","Bedrolls"], route: {from:"Kagoshima", to:"	Aomori"}, schedule: [{day:"Daily", dep:"20:00", arr:"06:00", duration:"10h"}], stops:["Ikebukuro Sunshine","Shinjuku Expressway"], operator: {name:"Germany Railways", contact:"+91 11 23456789", rating:4.2}, reviews: [{user:"jiunda",rating:5,comment:"Excellent service and punctual."}]},
+      { id: 5, country: "Germany", name: "Berlin U-Bahn", type: "Train", price: 2, quality: 6, description: "Iconic lifeline of Mumbai — extremely affordable but crowded during peak hours.", image: "images/Berlin U-Bahn.jpg", amenities: ["Frequent service"], route: {from:"	Matsuyama", to:"Jōetsu, Niigata"}, schedule: [{day:"Daily", dep:"Every few minutes", arr:"--", duration:"Varies"}], stops:["Machida"], operator: {name:"Western Railways", contact:"+91 22 99999999", rating:3.7}, reviews: [{user:"jaixu",rating:4,comment:"Cheap but packed."}]},
+      { id: 6, country: "Germany", name: "FlixBus", type: "Taxi", price: 12, quality: 8, description: "Popular app-based taxi service across Indian cities—multiple vehicle options.", image: "images/FlixBus.jpg", amenities: ["AC","Card/UPI"], route: {from:"Airport", to:"Hotel"}, schedule: [{day:"Daily", dep:"Anytime", arr:"Depends", duration:"Varies"}], stops:["Tokyo Station JR Expressway"], operator: {name:"Ola", contact:"+91 9000000000", rating:4.3}, reviews: [{user:"shingue",rating:5,comment:"Driver was polite and on-time."}]},
+
+      // Japan
+      { id: 7, country: "Japan", name: "Shinkansen Bullet Train", type: "Train", price: 120, quality: 10, description: "Blazing fast bullet train connecting major cities with top comfort and punctuality.", image: "images/Shinkansen Bullet Train.jpg", amenities: ["Speed","Punctuality","Reserved seats"], route: {from:"Tokyo", to:"Osaka"}, schedule: [{day:"Daily", dep:"09:00", arr:"11:30", duration:"2h30m"}], stops:["Shinagawa","Nagoya"], operator: {name:"JR East", contact:"+81 3-0000-0000", rating:4.9}, reviews: [{user:"Ken",rating:5,comment:"Super fast and clean."}]},
+      { id: 8, country: "Japan", name: "Tokyo Metro", type: "Metro", price: 5, quality: 9, description: "Extremely reliable and clean urban metro system for Tokyo commuters.", image: "images/Tokyo Metro.jpg", amenities: ["Frequent trains","IC card support"], route: {from:"Asakusa", to:"Shibuya"}, schedule: [{day:"Daily", dep:"Every few minutes", arr:"--", duration:"Varies"}], stops:["Ueno","Ikebukuro"], operator: {name:"Tokyo Metro", contact:"+81 3-1111-1111", rating:4.8}, reviews: [{user:"Yuki",rating:5,comment:"Spotless and efficient."}]},
+      { id: 9, country: "Japan", name: "Airport Limousine Bus", type: "Bus", price: 25, quality: 8, description: "Comfortable direct buses between airports and central hotels.", image: "images/Airport Limousine Bus.jpg", amenities: ["Luggage space","Onboard rest"], route: {from:"Narita Airport", to:"Tokyo Center"}, schedule: [{day:"Daily", dep:"Every hour", arr:"--", duration:"1h30m"}], stops:["Tokyo Station"], operator: {name:"Airport Limousine", contact:"+81 3-2222-2222", rating:4.2}, reviews: [{user:"Mika",rating:4,comment:"Good for travellers with luggage."}]},
+
+      // UAE
+      { id: 10, country: "UAE", name: "Dubai Metro", type: "Metro", price: 7, quality: 9, description: "Driverless modern network linking major Dubai districts.", image: "images/Dubai Metro.jpg", amenities: ["Air-conditioned","Nol card"], route: {from:"UAE Exchange", to:"Mall of the Emirates"}, schedule: [{day:"Daily", dep:"Every 6-10 min", arr:"--", duration:"Varies"}], stops:["Deira","Jumeirah"], operator: {name:"RTA Dubai", contact:"+971 4 800 9090", rating:4.6}, reviews: [{user:"Hassan",rating:5,comment:"Clean and premium."}]},
+      { id: 11, country: "UAE", name: "Luxury Taxis", type: "Taxi", price: 20, quality: 9, description: "Premium taxis with English-speaking drivers and card payments.", image: "images/Luxury Taxis.jpg", amenities: ["AC","Card Payment","GPS"], route: {from:"Dubai Airport", to:"Marina"}, schedule: [{day:"Daily", dep:"Anytime", arr:"Depends", duration:"Varies"}], stops:[], operator: {name:"DXB Cabs", contact:"+971 50 0000000", rating:4.7}, reviews: [{user:"Lina",rating:5,comment:"Very comfortable ride."}]},
+      { id: 12, country: "UAE", name: "Intercity Buses", type: "Bus", price: 12, quality: 7, description: "Economical buses connecting Emirates — good for budget travellers.", image: "images/Intercity Buses.jpg", amenities: ["AC","Rest stops"], route: {from:"Dubai", to:"Abu Dhabi"}, schedule: [{day:"Daily", dep:"09:00", arr:"11:30", duration:"2h30m"}], stops:["Sharjah"], operator: {name:"InterCity UAE", contact:"+971 2 1234567", rating:4.0}, reviews: [{user:"Omar",rating:4,comment:"Comfortable enough for short trips."}]},
+
+      // USA
+      { id: 13, country: "USA", name: "Greyhound Buses", type: "Bus", price: 40, quality: 7, description: "Affordable cross-state bus network with overnight options.", image: "images/Greyhound Buses.jpg", amenities: ["Rest stops","Luggage"], route: {from:"NYC", to:"Washington DC"}, schedule: [{day:"Daily", dep:"22:00", arr:"06:00", duration:"8h"}], stops:["Newark","Philadelphia"], operator: {name:"Greyhound", contact:"+1 800 000 0000", rating:4.0}, reviews: [{user:"John",rating:4,comment:"Good value."}]},
+      { id: 14, country: "USA", name: "Amtrak Trains", type: "Train", price: 80, quality: 8, description: "National passenger rail service with scenic routes.", image: "images/Amtrak Trains.jpg", amenities: ["Dining car","Reservations"], route: {from:"Chicago", to:"Seattle"}, schedule: [{day:"Daily", dep:"08:00", arr:"20:00", duration:"12h"}], stops:["Milwaukee","Minneapolis"], operator: {name:"Amtrak", contact:"+1 800 872 7245", rating:4.2}, reviews: [{user:"Anna",rating:5,comment:"Relaxing journey."}]},
+      { id: 15, country: "USA", name: "Yellow Taxi NYC", type: "Taxi", price: 15, quality: 8, description: "Convenient taxi service in New York City with meter fares.", image: "images/Yellow Taxi NYC.jpg", amenities: ["Metered fare","Wheelchair (select)"], route: {from:"JFK", to:"Manhattan"}, schedule: [{day:"Daily", dep:"Anytime", arr:"Depends", duration:"Varies"}], stops:[], operator: {name:"NYC Yellow Cabs", contact:"+1 212 000 0000", rating:4.0}, reviews: [{user:"Emily",rating:4,comment:"Quick rides."}]},
+
+      // France
+      { id: 16, country: "France", name: "TGV High-Speed Train", type: "Train", price: 100, quality: 10, description: "Fast intercity travel connecting Paris, Lyon, Marseille and beyond.", image: "images/TGV High-Speed Train.jpg", amenities: ["High-speed","Comfort"], route: {from:"Paris", to:"Lyon"}, schedule: [{day:"Daily", dep:"08:00", arr:"10:00", duration:"2h"}], stops:["Lille"], operator: {name:"SNCF", contact:"+33 800 000 000", rating:4.7}, reviews: [{user:"Claire",rating:5,comment:"Very fast and smooth."}]},
+      { id: 17, country: "France", name: "Paris Metro", type: "Metro", price: 4, quality: 8, description: "Dense urban metro network that gets you anywhere in Paris.", image: "images/Paris Metro.jpg", amenities: ["Frequent trains","Stations"], route: {from:"Chatelet", to:"Saint-Germain"}, schedule: [{day:"Daily", dep:"Every few minutes", arr:"--", duration:"Varies"}], stops:["Notre Dame"], operator: {name:"RATP", contact:"+33 1 0000 0000", rating:4.1}, reviews: [{user:"Marie",rating:4,comment:"Easy to use."}]},
+      { id: 18, country: "France", name: "Eurolines Coaches", type: "Bus", price: 30, quality: 7, description: "Long-distance coaches traveling across Europe at budget prices.", image: "images/Eurolines Coaches.jpg", amenities: ["Recliner seats","Luggage"], route: {from:"Paris", to:"Brussels"}, schedule: [{day:"Daily", dep:"07:00", arr:"10:30", duration:"3h30m"}], stops:["Lille"], operator: {name:"Eurolines", contact:"+33 9 0000 000", rating:4.0}, reviews: [{user:"Luc",rating:4,comment:"Good for budgets."}]},
+   
+   
+      // China
+      { id: 19, country: "China", name: "High-Speed Rail (HSR)", type: "Train", price: 90, quality: 9, description: "Largest high-speed rail network in the world.", image: "images/High-Speed Rail.jpg", amenities: ["High-speed","Comfort"], route: {from:"Paris", to:"Lyon"}, schedule: [{day:"Daily", dep:"08:00", arr:"10:00", duration:"2h"}], stops:["Lille"], operator: {name:"SNCF", contact:"+33 800 000 000", rating:4.7}, reviews: [{user:"Claire",rating:5,comment:"Very fast and smooth."}]},
+      { id: 20, country: "China", name: "Beijing Subway", type: "Metro", price: 3, quality: 8, description: "Massive metro system in Beijing.", image: "images/Beijing Subway.jpg", amenities: ["Frequent trains","Stations"], route: {from:"Jangseong", to:"Jangseong"}, schedule: [{day:"Daily", dep:"Every few minutes", arr:"--", duration:"Varies"}], stops:["Notre Dame"], operator: {name:"RATP", contact:"+33 1 0000 0000", rating:4.1}, reviews: [{user:"Marie",rating:4,comment:"Easy to use."}]},
+      { id: 21, country: "China", name: "Didi Taxi", type: "Bus", price: 8, quality: 8, description: "App-based ride-hailing service across China.", image: "images/Didi Taxi.jpg", amenities: ["Recliner seats","Luggage"], route: {from:"Hwaseong", to:"Brussels"}, schedule: [{day:"Daily", dep:"07:00", arr:"10:30", duration:"3h30m"}], stops:["Lille"], operator: {name:"Eurolines", contact:"+33 9 0000 000", rating:4.0}, reviews: [{user:"Luc",rating:4,comment:"Good for budgets."}]},
+    
+          // South korea
+      { id: 22, country: "South Korea", name: "KTX Bullet Train", type: "Train", price: 70, quality: 9, description: "High-speed trains connecting Seoul to Busan.", image: "images/KTX Bullet Train.jpg", amenities: ["High-speed","Comfort"], route: {from:"Seoul", to:"Busan"}, schedule: [{day:"Daily", dep:"08:00", arr:"10:00", duration:"2h"}], stops:["Suseo SRT Train Station"], operator: {name:"SNCF", contact:"+33 800 000 000", rating:4.7}, reviews: [{user:"Claire",rating:5,comment:"Very fast and smooth."}]},
+      { id: 23, country: "South Korea", name: "Seoul Metro", type: "Metro", price: 2, quality: 9, description: "High-speed trains connecting Seoul to Busan.", image: "images/Seoul Metro.jpg", amenities: ["Frequent trains","Stations"], route: {from:"Jangseong", to:"Jangseong"}, schedule: [{day:"Daily", dep:"Every few minutes", arr:"--", duration:"Varies"}], stops:["Notre Dame"], operator: {name:"RATP", contact:"+33 1 0000 0000", rating:4.1}, reviews: [{user:"Marie",rating:4,comment:"Easy to use."}]},
+      { id: 24, country: "South Korea", name: "Airport Limousine Bus", type: "Bus", price: 15, quality: 8, description: "Airport transfers with luxury seating.", image: "images/Airport Limousine Bus.jpg", amenities: ["Recliner seats","Luggage"], route: {from:"Hwaseong", to:"Hwaseong"}, schedule: [{day:"Daily", dep:"07:00", arr:"10:30", duration:"3h30m"}], stops:["Lille"], operator: {name:"Eurolines", contact:"+33 9 0000 000", rating:4.0}, reviews: [{user:"Luc",rating:4,comment:"Good for budgets."}]}
+    ];
+
+    // read name param from url
+    const params = new URLSearchParams(window.location.search);
+    const nameParam = params.get("name"); // encoded transport name
+
+    const detail = transports.find(t => t.name === nameParam);
+    const container = document.getElementById("detailContainer");
+
+    function formatSchedule(schedule) {
+      return schedule.map(s => `<li>${s.day} • Dep: ${s.dep} — Arr: ${s.arr} • Duration: ${s.duration}</li>`).join("");
+    }
+
+    function formatStops(stops) {
+      if (!stops || stops.length === 0) return "<em>Direct / Depends on booking</em>";
+      return "<ul>" + stops.map(st => `<li>${st}</li>`).join("") + "</ul>";
+    }
+
+    if (detail) {
+      container.innerHTML = `
+        <div class="card shadow">
+          <img src="${detail.image}" class="card-img-top hero-img" alt="${detail.name}">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div>
+                <h1 class="h3 fw-bold">${detail.name}</h1>
+                <p class="small-muted mb-1">🌍 <strong>${detail.country}</strong> • ${detail.type}</p>
+                <p class="mb-0">${detail.description}</p>
+              </div>
+              <div class="text-end">
+                <h3 class="text-primary mb-0">$${detail.price}</h3>
+                <p class="mb-1"><span class="rating-star">★</span> ${detail.operator.rating} / 5 (operator)</p>
+                <p class="small-muted mb-0">Quality: <strong>${detail.quality}/10</strong></p>
+                <button class=" button" id="openBooking" style="border:none;">Book Now</button>
+              </div>
+            </div>
+
+            <hr>
+
+            <div class="row">
+              <div class="col-md-6">
+                <h5>Route</h5>
+                <p class="mb-1"><strong>From:</strong> ${detail.route.from}</p>
+                <p class="mb-1"><strong>To:</strong> ${detail.route.to}</p>
+                <h6 class="mt-3">Stops</h6>
+                ${formatStops(detail.stops)}
+              </div>
+
+              <div class="col-md-6">
+                <h5>Schedule</h5>
+                <ul class="small-muted">
+                  ${formatSchedule(detail.schedule)}
+                </ul>
+
+                <h5 class="mt-3">Amenities</h5>
+                <p>
+                  ${detail.amenities.map(a => `<span class="badge bg-light text-dark me-1 amenity">${a}</span>`).join("")}
+                </p>
+
+                <h5 class="mt-3">Operator / Driver</h5>
+                <p class="mb-1"><strong>${detail.operator.name}</strong></p>
+                <p class="small-muted mb-1">Contact: ${detail.operator.contact}</p>
+                <p class="small-muted mb-0">Operator rating: ${detail.operator.rating}/5</p>
+              </div>
+            </div>
+
+            <hr>
+
+            <div>
+              <h5>User Reviews</h5>
+              ${detail.reviews.map(r => `
+                <div class="border rounded p-2 mb-2">
+                  <strong>${r.user}</strong> • <span class="rating-star">★</span> ${r.rating} <br>
+                  <small class="small-muted">${r.comment}</small>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="mt-3 text-end">
+              <a href="transport.html" class="button">Back</a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Booking modal setup
+      const openBookingBtn = document.getElementById("openBooking");
+      const modalEl = document.getElementById("bookingModal");
+      const modalPriceEl = document.getElementById("modalPrice");
+      const bookingTotalEl = document.getElementById("bookingTotal");
+      const bookSeatsEl = document.getElementById("bookSeats");
+      const bookingForm = document.getElementById("bookingForm");
+
+      // Show Bootstrap modal programmatically
+      let bsModal;
+      openBookingBtn.addEventListener("click", () => {
+        // set modal price
+        modalPriceEl.textContent = `$${detail.price}`;
+        bookingTotalEl.textContent = `$${detail.price * parseInt(bookSeatsEl.value || 1)}`;
+        // initialize bootstrap modal
+        bsModal = new bootstrap.Modal(modalEl);
+        bsModal.show();
+      });
+
+      // recalc total when seats change
+      bookSeatsEl.addEventListener("input", () => {
+        const seats = parseInt(bookSeatsEl.value || 1);
+        bookingTotalEl.textContent = `$${(detail.price * seats).toFixed(2)}`;
+      });
+
+      // handle booking submit
+      bookingForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("bookerName").value.trim();
+        const date = document.getElementById("bookDate").value;
+        const seats = parseInt(document.getElementById("bookSeats").value || 1);
+
+        // simple confirmation (in real app you'd send to backend)
+        bsModal.hide();
+        alert(`Booking confirmed!\n\n${detail.name}\nName: ${name}\nDate: ${date}\nSeats: ${seats}\nTotal: $${(detail.price * seats).toFixed(2)}\n\nOperator contact: ${detail.operator.contact}`);
+      });
+
+    } else {
+      container.innerHTML = `
+        <div class="alert alert-danger">
+          <h4>Transport not found</h4>
+          <p>We couldn't find that transport. Make sure you clicked "View More" from the transports list or try searching again.</p>
+          <a href="transport.html" class="btn btn-primary">Back to list</a>
+        </div>
+      `;
+    }
+
+    // scroll to top
+    const scrollBtn = document.getElementById("scrollTopBtn");
+    window.onscroll = function() {
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        scrollBtn.style.display = "block";
+      } else {
+        scrollBtn.style.display = "none";
+      }
+    };
+    function scrollToTop() {
+      window.scrollTo({top: 0, behavior: "smooth"});
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

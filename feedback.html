@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews & Feedback - Travel Smart</title>
+     <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+   <!-- Bootstrap Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm">
+  <div class="container">
+    
+    <!-- Brand -->
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="images/travel logo.png" alt="Logo" style="width: 75px;">
+    </a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="destinations.html">Destinations</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="tours.html">Tours</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="accommodations.html">Hotels</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="transport.html">Transport</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="feedback.html">Feedback</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="chat.html">ChatBot</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+      </ul>
+      <a href="tripplanner.html" class="btn-secondary">Trip Planner</a>
+
+    </div>
+  </div>
+</nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Reviews & Feedback</h1>
+            <p>Share your travel experiences and read what others have to say</p>
+        </div>
+    </section>
+
+    <!-- Reviews Overview -->
+    <section class="reviews-overview">
+        <div class="container">
+            <div class="overview-stats">
+                <div class="stat-card">
+                    <div class="stat-number">4.8</div>
+                    <div class="stat-label">Average Rating</div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2,847</div>
+                    <div class="stat-label">Total Reviews</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">96%</div>
+                    <div class="stat-label">Recommend Us</div>
+                </div>
+            </div>
+            
+            <div class="rating-breakdown">
+                <h3>Rating Breakdown</h3>
+                <div class="rating-bars">
+                    <div class="rating-bar">
+                        <span class="rating-label">5 stars</span>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 78%"></div>
+                        </div>
+                        <span class="rating-count">2,221</span>
+                    </div>
+                    <div class="rating-bar">
+                        <span class="rating-label">4 stars</span>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 15%"></div>
+                        </div>
+                        <span class="rating-count">427</span>
+                    </div>
+                    <div class="rating-bar">
+                        <span class="rating-label">3 stars</span>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 5%"></div>
+                        </div>
+                        <span class="rating-count">142</span>
+                    </div>
+                    <div class="rating-bar">
+                        <span class="rating-label">2 stars</span>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 1.5%"></div>
+                        </div>
+                        <span class="rating-count">43</span>
+                    </div>
+                    <div class="rating-bar">
+                        <span class="rating-label">1 star</span>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 0.5%"></div>
+                        </div>
+                        <span class="rating-count">14</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Write Review Section -->
+    <section class="write-review-section">
+        <div class="container">
+            <div class="write-review-card">
+                <h2>Share Your Experience</h2>
+                <p>Help other travelers by sharing your experience with Travel Smart</p>
+                <button class="write-review-btn" onclick="openReviewModal()">
+                    <i class="fas fa-edit"></i>
+                    Write a Review
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Filter -->
+    <section class="reviews-filter">
+        <div class="container">
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label for="review-sort">Sort by:</label>
+                    <select id="review-sort" onchange="sortReviews()">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="highest">Highest Rating</option>
+                        <option value="lowest">Lowest Rating</option>
+                        <option value="helpful">Most Helpful</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="rating-filter">Filter by Rating:</label>
+                    <select id="rating-filter" onchange="filterReviews()">
+                        <option value="">All Ratings</option>
+                        <option value="5">5 Stars</option>
+                        <option value="4">4 Stars</option>
+                        <option value="3">3 Stars</option>
+                        <option value="2">2 Stars</option>
+                        <option value="1">1 Star</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="service-filter">Service Type:</label>
+                    <select id="service-filter" onchange="filterReviews()">
+                        <option value="">All Services</option>
+                        <option value="destinations">Destinations</option>
+                        <option value="tours">Tours</option>
+                        <option value="accommodations">Accommodations</option>
+                        <option value="transport">Transport</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews List -->
+    <section class="reviews-list">
+        <div class="container">
+            <div class="reviews-container" id="reviews-container">
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+            
+            <div class="load-more-container">
+                <button class="load-more-btn" onclick="loadMoreReviews()">
+                    Load More Reviews
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Review Modal -->
+    <div class="modal-overlay" id="review-modal-overlay" onclick="closeReviewModal()">
+        <div class="review-modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2>Write Your Review</h2>
+                <button class="close-btn" onclick="closeReviewModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="review-form" id="review-form" onsubmit="submitReview(event)">
+                <div class="form-group">
+                    <label for="reviewer-name">Your Name *</label>
+                    <input type="text" id="reviewer-name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reviewer-email">Email Address *</label>
+                    <input type="email" id="reviewer-email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="service-type">Service Type *</label>
+                    <select id="service-type" required>
+                        <option value="">Select Service</option>
+                        <option value="destinations">Destinations</option>
+                        <option value="tours">Tours</option>
+                        <option value="accommodations">Accommodations</option>
+                        <option value="transport">Transport</option>
+                        <option value="overall">Overall Experience</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Overall Rating *</label>
+                    <div class="star-rating" id="star-rating">
+                        <i class="far fa-star" data-rating="1"></i>
+                        <i class="far fa-star" data-rating="2"></i>
+                        <i class="far fa-star" data-rating="3"></i>
+                        <i class="far fa-star" data-rating="4"></i>
+                        <i class="far fa-star" data-rating="5"></i>
+                    </div>
+                    <input type="hidden" id="rating-value" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="review-title">Review Title *</label>
+                    <input type="text" id="review-title" placeholder="Summarize your experience" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="review-text">Your Review *</label>
+                    <textarea id="review-text" rows="5" placeholder="Share details about your experience..." required></textarea>
+                </div>
+                
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeReviewModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Submit Review</button>
+                </div>
+            </form>
+        </div>
+    </div>
+<!-- Scroll to top -->
+  <button id="scrollTopBtn" onclick="scrollToTop()" class="btn btn-primary rounded-circle shadow">
+    ⬆
+  </button>
+   <!-- Footer Start -->
+<footer class=" text-white mt-5">
+  <div class="container py-5">
+
+    <div class="row text-center text-md-start align-items-start mb-4">
+      
+      <!-- Logo -->
+      <div class="col-md-4 mb-4">
+        <img src="images/travel logo.png" alt="WanderNest Logo" class="img-fluid" style="max-height: 200px;">
+      </div>
+
+      <!-- About -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase fw-semibold mb-3 text-dark">About WanderNest</h5>
+        <p>
+          WanderNest is your go-to travel agency for unforgettable getaways. 
+          From scenic escapes to city adventures, we plan every detail so you 
+          can travel stress-free and create lasting memories.
+        </p>
+        <p class="mt-2"><strong>Shop Timing:</strong> Mon - Sat: 10:00 AM - 9:00 PM</p>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase fw-semibold mb-3 text-dark">Contact Information</h5>
+        <p>📍 123 Market Street, Lahore, Pakistan</p>
+        <p>📞 +92 313 4589123</p>
+        <p>✉️ support@wandernest.com</p>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <div class="row text-center text-md-start">
+      
+      <!-- Customer Service -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Company</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+          <li><a href="#" class="text-white text-decoration-none">About</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Legal</h6>
+        <ul class="list-unstyled">
+          <li><a href="Transport.html" class="text-white text-decoration-none">Transport</a></li>
+          <li><a href="privacy.html" class="text-white text-decoration-none">Privacy Policy</a></li>
+                   <li><a href="sitemap.html" class="text-white text-decoration-none">SiteMap</a></li>
+
+        </ul>
+      </div>
+
+      <!-- Categories -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Explore</h6>
+        <ul class="list-unstyled">
+          <li><a href="destinations.html" class="text-white text-decoration-none">Destinations</a></li>
+          <li><a href="tours.html" class="text-white text-decoration-none">Tour</a></li>
+          <li><a href="accommodations.html" class="text-white text-decoration-none">Hotels</a></li>
+        </ul>
+      </div>
+
+      <!-- Connect -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Connect With Us</h6>
+        <ul class="list-unstyled">
+          <li><a href="mailto:support@wandernest.com" class="text-white text-decoration-none">Email: support@wandernest.com</a></li>
+          <li>Phone: +92 313 4589123</li>
+          <li>Facebook | Instagram | Twitter</li>
+          <li>Live Chat (10 AM - 9 PM)</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <div class="text-center">
+      <p class="mb-0 small">&copy; 2025 WanderNest. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+<!-- Footer End -->
+ <script>
+
+  // scroll to top
+    const scrollBtn = document.getElementById("scrollTopBtn");
+    window.onscroll = function() {
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        scrollBtn.style.display = "block";
+      } else {
+        scrollBtn.style.display = "none";
+      }
+    };
+    function scrollToTop() {
+      window.scrollTo({top: 0, behavior: "smooth"});
+    }
+
+    // Current page ka naam nikalna
+  const currentPath = window.location.pathname.split("/").pop();
+
+  // Sare navbar links lena
+  const navLinks = document.querySelectorAll(".navbar .nav-link");
+
+  navLinks.forEach(link => {
+    // Agar href match kare current page se -> active class lagao
+    if (link.getAttribute("href") === currentPath || 
+        (currentPath === "" && link.getAttribute("href") === "index.html")) {
+      link.classList.add("active");
+    }
+  });
+ </script>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/feedback.js"></script>
+</body>
+</html>

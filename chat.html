@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WanderChat — AI Travel Chatbot</title>
+  <meta name="description" content="WanderChat demo — chat + country info + currency & days controls" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+ <!-- Bootstrap Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm">
+  <div class="container">
+    
+    
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="images/travel logo.png" alt="Logo" style="width: 75px;">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="destinations.html">Destinations</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="tours.html">Tours</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="accommodations.html">Hotels</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="transport.html">Transport</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="feedback.html">Feedback</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="chat.html">ChatBot</a>
+        </li>
+        
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+      </ul>
+      <a href="tripplanner.html" class="btn-secondary">Trip Planner</a>
+
+    </div>
+  </div>
+</nav>
+<!-- Hero -->
+<header class="page-header text-center">
+  <div class="container-fluid text-center">
+        <h1 class="display-5 fw-bold">Talk to WanderChat — Your travel AI assistant</h1>
+        <p class="lead">✨ "Don’t just plan a trip — let WanderChat craft your journey, your way."</p>
+
+        <!--
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+          <div class="input-group flex-fill" style="max-width: 220px;">
+            <label class="input-group-text" for="currencySelect">Currency</label>
+            <select id="currencySelect" class="form-select">
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="PKR">PKR</option>
+              <option value="INR">INR</option>
+              <option value="GBP">GBP</option>
+              <option value="JPY">JPY</option>
+              <option value="CNY">CNY</option>
+              <option value="AED">AED</option>
+            </select>
+          </div>
+
+          <div class="input-group flex-fill" style="max-width: 220px;">
+            <label class="input-group-text" for="daysSelect">Days</label>
+            <select id="daysSelect" class="form-select">
+              <option value="3">3 days</option>
+              <option value="5">5 days</option>
+              <option value="7" selected>7 days</option>
+              <option value="10">10 days</option>
+              <option value="14">14 days</option>
+            </select>
+          </div>
+          <div class="input-group flex-fill" style="max-width: 220px;">
+  <label class="input-group-text" for="travelerInput">Travelers</label>
+  <input id="travelerInput" type="number" class="form-control" value="1" min="1">
+</div>
+          <div id="priceBox" class="alert alert-info mt-3 d-none">
+  <strong>Total Package Price:</strong> 
+  <span id="calculatedPrice">0</span> 
+  <span id="currencyLabel">USD</span>
+</div>
+
+          <button id="resetbtn = btn" class="btn btn-outline-light">Reset</button>
+        </div> -->
+      </div> 
+</header>
+
+<!-- Main -->
+<main class="container my-5">
+    <!-- Chat -->
+    <div id="chat" class="container">
+      <div class="card chat-card shadow-sm" style="border-radius: 16px;">
+        <div class="card-body chat-body" id="chatBody" role="log" aria-live="polite"></div>
+
+        <div class="card-footer p-3 bg-white">
+          <div class="input-group">
+            <input id="userInput" type="text" class="form-control" placeholder="Type a message...">
+            <button id="sendBtn" class="btn btn-primary">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+</main>
+
+  <!-- Highlighted Countries -->
+  <section id="countries" class="m-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Highlighted Countries</h5>
+        <div id="countryCards" class="row gy-3">
+          <!-- Example country cards -->
+          <div class="col-md-4">
+            <div class="card h-100">
+              <img src="images/JAPAN.jpg" class="card-img-top" alt="Japan" style="height: 300px;">
+              <div class="card-body">
+                <h5 class="card-title">Japan</h5>
+                <p class="card-text">Land of the rising sun, Mount Fuji, sushi, and rich culture.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100">
+              <img src="images/swissalps.jpeg" class="card-img-top" alt="Switzerland" style="height: 300px;">
+              <div class="card-body">
+                <h5 class="card-title">Switzerland</h5>
+                <p class="card-text">Famous for Alps, chocolates, watches, and peaceful lakes.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100">
+              <img src="images/turkey.jpg" class="card-img-top" alt="Turkey" style="height: 300px;">
+              <div class="card-body">
+                <h5 class="card-title">Turkey</h5>
+                <p class="card-text">A bridge between Asia and Europe, Hagia Sophia, beaches and kebabs.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- More Countries -->
+          <div class="col-md-4">
+            <div class="card h-100">
+              <img src="images/UAE.jpg" class="card-img-top" alt="UAE" style="height: 300px;">
+              <div class="card-body">
+                <h5 class="card-title">UAE</h5>
+                <p class="card-text">Home to Dubai, luxury lifestyle, deserts and modern skyscrapers.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100">
+              <img src="images/chinasssss.jpg" class="card-img-top" alt="China" style="height: 300px;">
+              <div class="card-body">
+                <h5 class="card-title">China</h5>
+                <p class="card-text">Great Wall, pandas, ancient culture, tea and technology hub.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100">
+              <img src="images/EGYPT.jpg" class="card-img-top" alt="Egypt" style="height: 300px;">
+              <div class="card-body">
+                <h5 class="card-title">Egypt</h5>
+                <p class="card-text">Land of pyramids, Nile River, ancient civilization, and desert safaris.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- Scroll to top -->
+  <button id="scrollTopBtn" onclick="scrollToTop()" class="btn btn-primary rounded-circle shadow">
+    ⬆
+  </button>
+  <!-- Footer Start -->
+<footer class=" text-white mt-5">
+  <div class="container-fluid py-5">
+
+    <div class="row text-center text-md-start align-items-start">
+      
+      <!-- Logo -->
+      <div class="col-md-4 mb-4">
+        <img src="images/travel logo.png" alt="WanderNest Logo" class="img-fluid" style="max-height: 200px;">
+      </div>
+
+      <!-- About -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase fw-semibold mb-3 text-dark">About WanderNest</h5>
+        <p>
+          WanderNest is your go-to travel agency for unforgettable getaways. 
+          From scenic escapes to city adventures, we plan every detail so you 
+          can travel stress-free and create lasting memories.
+        </p>
+        <p class="mt-2"><strong>Shop Timing:</strong> Mon - Sat: 10:00 AM - 9:00 PM</p>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase fw-semibold mb-3 text-dark">Contact Information</h5>
+        <p>📍 123 Market Street, Lahore, Pakistan</p>
+        <p>📞 +92 313 4589123</p>
+        <p>✉️ support@wandernest.com</p>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <div class="row text-center text-md-start">
+      
+      <!-- Customer Service -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Company</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+          <li><a href="#" class="text-white text-decoration-none">About</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Legal</h6>
+        <ul class="list-unstyled">
+          <li><a href="transport.html" class="text-white text-decoration-none">Transport</a></li>
+          <li><a href="privacy.html" class="text-white text-decoration-none">Privacy Policy</a></li>
+                    <li><a href="sitemap.html" class="text-white text-decoration-none">SiteMap</a></li>
+
+        </ul>
+      </div>
+
+      <!-- Categories -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Explore</h6>
+        <ul class="list-unstyled">
+          <li><a href="destinations.html" class="text-white text-decoration-none">Destinations</a></li>
+          <li><a href="tours.html" class="text-white text-decoration-none">Tour</a></li>
+          <li><a href="accommodations.html" class="text-white text-decoration-none">Hotels</a></li>
+        </ul>
+      </div>
+
+      <!-- Connect -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Connect With Us</h6>
+        <ul class="list-unstyled">
+          <li><a href="mailto:support@wandernest.com" class="text-white text-decoration-none">Email: support@wandernest.com</a></li>
+          <li>Phone: +92 313 4589123</li>
+          <li>Facebook | Instagram | Twitter</li>
+          <li>Live Chat (10 AM - 9 PM)</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <div class="text-center">
+      <p class="mb-0 small">&copy; 2025 WanderNest. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+<!-- Footer End -->
+ <script> // Current page ka naam nikalna
+  const currentPath = window.location.pathname.split("/").pop();
+
+  // Sare navbar links lena
+  const navLinks = document.querySelectorAll(".navbar .nav-link");
+
+  navLinks.forEach(link => {
+    // Agar href match kare current page se -> active class lagao
+    if (link.getAttribute("href") === currentPath || 
+        (currentPath === "" && link.getAttribute("href") === "index.html")) {
+      link.classList.add("active");
+    }
+  });
+  // scroll to top
+    const scrollBtn = document.getElementById("scrollTopBtn");
+    window.onscroll = function() {
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        scrollBtn.style.display = "block";
+      } else {
+        scrollBtn.style.display = "none";
+      }
+    };
+    function scrollToTop() {
+      window.scrollTo({top: 0, behavior: "smooth"});
+    }
+  </script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/chat.js"></script>
+
+
+</body>
+</html>

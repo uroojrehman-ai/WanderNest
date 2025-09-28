@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Itinerary Generator — Offline & Drag-Drop</title>
+ <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+   <!-- Bootstrap Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm">
+  <div class="container">
+    
+    
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="images/travel logo.png" alt="Logo" style="width: 75px;">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="destinations.html">Destinations</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="tours.html">Tours</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="accommodations.html">Hotels</a>
+        </li>
+       
+        <li class="nav-item">
+          <a class="nav-link" href="transport.html">Transport</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="chat.html">ChatBot</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+      </ul>
+      <a href="tripplanner.html" class="btn-secondary">Trip Planner</a>
+
+    </div>
+  </div>
+</nav>
+
+ <section class="page-header">
+        <div class="container">
+            <h1>✈️ Itinerary Builder</h1>
+            <p>Enter destination, days and interests — generate a plan. Then drag & drop activities between days, save, print or download.</p>
+        </div>
+    </section>
+
+
+  <section class="plan-location" style="margin-top: 20px;">
+  <div class="container py-4">
+    <div class="row align-items-center g-4">
+
+      <!-- Left Side Image -->
+      <div class="col-lg-6">
+        <div class="plan-img">
+          <img src="images/plan.jpg" alt="Plan Your Vacations" class="img-fluid rounded">
+        </div>
+      </div>
+
+      <!-- Right Side Content -->
+      <div class="col-lg-6">
+        <div class="col-lg-12 mx-auto">
+          <div class="card card-it p-4 mb-3">
+            <h2 style="color: #0891b2;">Plan Your Vacations</h2>
+
+            <!-- Form -->
+            <div class="row g-2 align-items-end">
+              <div class="col-md-5">
+                <label class="form-label">Destination</label>
+                <input id="dest" class="form-control" placeholder="e.g. Kyoto, Istanbul, Lisbon">
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Days</label>
+                <input id="days" type="number" min="1" max="30" value="3" class="form-control">
+              </div>
+
+              <div class="col-md-5">
+                <label class="form-label">Interests (Ctrl/Cmd+click to select multiple)</label>
+                <select id="interests" class="form-select" multiple>
+                  <option value="history">History</option>
+                  <option value="food">Food</option>
+                  <option value="nature">Nature</option>
+                  <option value="adventure">Adventure</option>
+                  <option value="shopping">Shopping</option>
+                  <option value="culture">Culture</option>
+                </select>
+                <div class="small-muted mt-1">Hold Ctrl/Cmd to select more than one.</div>
+              </div>
+
+              <div class="col-12 d-flex flex-wrap gap-2 mt-3 controls">
+                <button id="generateBtn" class="btn btn-main btn-responsive">Generate Itinerary</button>
+                <button id="shuffleBtn" class="btn btn-outline-main btn-responsive">Shuffle Activities</button>
+                <button id="saveBtn" class="btn btn-success-main btn-responsive">Save Locally</button>
+                <button id="loadBtn" class="btn more btn-responsive" >Load Saved</button>
+                <button id="clearBtn" class="btn more btn-responsive ms-auto">Clear</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+      <!-- Output + Actions + Currency Section (wrapped in one container) -->
+<div class="container-fluid py-4 section-wrapper">
+  <div class="container">
+
+    <!-- Output area -->
+    <div id="output" class="fade-in"></div>
+
+    <!-- bottom actions -->
+    <div class="d-flex flex-wrap gap-2 justify-content-center mt-5">
+      <button id="copyBtn" class="btn search-btn btn-responsive">Copy Text</button>
+      <button id="downloadBtn" class="btn btn-theme btn-responsive">Download .txt</button>
+      <button id="printBtn" class="btn search-btn btn-responsive">Print</button>
+    </div>
+
+    <div class="text-center small-muted mt-3">
+      Map links open Google Maps search for the activity + destination. Everything stored locally in your browser.
+    </div>
+
+    <!-- currency changer -->
+    <div class="currency-section py-5">
+      <h1 class="text-center mb-4">💱 Currency Converter</h1>
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          <input type="number" id="amount" class="form-control mb-2" placeholder="Enter Amount">
+
+          <!-- From Currency -->
+          <select id="fromCurrency" class="form-select mb-2"></select>
+
+          <!-- To Currency -->
+          <select id="toCurrency" class="form-select mb-2"></select>
+
+          <button class="btn search-btn w-100" onclick="convertCurrency()">Convert</button>
+          <div id="result" class="mt-3 text-center"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ================= Popular Destinations ================= -->
+<section class="popular-destinations py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-4" style="color:#0891b2;">🌍 Popular Destinations</h2>
+    <div class="row g-4">
+      
+      <div class="col-md-4 d-flex">
+        <div class="card shadow-sm destination-card h-100 w-100">
+          <img src="images/paris.jpg" class="card-img-top" alt="Paris">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Paris</h5>
+            <p class="card-text flex-grow-1">Experience romance, art, and the Eiffel Tower.</p>
+            <a href="destinations.html" class="btn btn-main mt-auto">Explore</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 d-flex">
+        <div class="card shadow-sm destination-card h-100 w-100">
+          <img src="images/korea.jpg" class="card-img-top" alt="Korea">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Korea</h5>
+            <p class="card-text flex-grow-1">Discover vibrant culture, K-pop, and modern cities.</p>
+            <a href="destinations.html" class="btn btn-main mt-auto">Explore</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 d-flex">
+        <div class="card shadow-sm destination-card h-100 w-100">
+          <img src="images/japan.jpg" class="card-img-top" alt="Japan">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Japan</h5>
+            <p class="card-text flex-grow-1">Temples, cherry blossoms, and rich traditions await.</p>
+            <a href="destinations.html" class="btn btn-main mt-auto">Explore</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+      </section>
+
+
+<!-- ================= End Popular Destinations ================= -->
+
+  
+<!-- Scroll to top -->
+  <button id="scrollTopBtn" onclick="scrollToTop()" class="btn btn-primary rounded-circle shadow">
+    ⬆
+  </button>
+    <!-- Footer Start -->
+<footer class=" text-white mt-5">
+  <div class="container py-5">
+
+    <div class="row text-center text-md-start align-items-start mb-4">
+      
+      <!-- Logo -->
+      <div class="col-md-4 mb-4">
+        <img src="images/travel logo.png" alt="WanderNest Logo" class="img-fluid" style="max-height: 200px;">
+      </div>
+
+      <!-- About -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase fw-semibold mb-3 text-dark">About WanderNest</h5>
+        <p>
+          WanderNest is your go-to travel agency for unforgettable getaways. 
+          From scenic escapes to city adventures, we plan every detail so you 
+          can travel stress-free and create lasting memories.
+        </p>
+        <p class="mt-2"><strong>Shop Timing:</strong> Mon - Sat: 10:00 AM - 9:00 PM</p>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase fw-semibold mb-3 text-dark">Contact Information</h5>
+        <p>📍 123 Market Street, Lahore, Pakistan</p>
+        <p>📞 +92 313 4589123</p>
+        <p>✉️ support@wandernest.com</p>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <div class="row text-center text-md-start">
+      
+      <!-- Customer Service -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Company</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+          <li><a href="#" class="text-white text-decoration-none">About</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Legal</h6>
+        <ul class="list-unstyled">
+          <li><a href="transport.html" class="text-white text-decoration-none">Transport</a></li>
+          <li><a href="privacy.html" class="text-white text-decoration-none">Privacy Policy</a></li>
+          <li><a href="sitemap.html" class="text-white text-decoration-none">Site Map</a></li>
+        </ul>
+      </div>
+
+      <!-- Categories -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Explore</h6>
+        <ul class="list-unstyled">
+          <li><a href="destinations.html" class="text-white text-decoration-none">Destinations</a></li>
+          <li><a href="tours.html" class="text-white text-decoration-none">Tour</a></li>
+          <li><a href="accommodations.html" class="text-white text-decoration-none">Hotels</a></li>
+        </ul>
+      </div>
+
+      <!-- Connect -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Connect With Us</h6>
+        <ul class="list-unstyled">
+          <li><a href="mailto:support@wandernest.com" class="text-white text-decoration-none">Email: support@wandernest.com</a></li>
+          <li>Phone: +92 313 4589123</li>
+          <li>Facebook | Instagram | Twitter</li>
+          <li>Live Chat (10 AM - 9 PM)</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <div class="text-center">
+      <p class="mb-0 small">&copy; 2025 WanderNest. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+<!-- Footer End -->
+
+<script>
+/* ---------- Offline activity pools ---------- */
+const POOLS = {
+  history:[
+    "Guided walking tour of the old town",
+    "Visit the main history museum",
+    "Explore ancient monuments and ruins",
+    "Historic church/temple visit and local stories"
+  ],
+  food:[
+    "Food market crawl and street snacks sampling",
+    "Signature restaurant dinner reservation",
+    "Local bakery & coffee morning",
+    "Cooking class for a local dish"
+  ],
+  nature:[
+    "Day trip to a nearby national park or viewpoint",
+    "Scenic river/boat ride",
+    "Botanical garden walk & picnic",
+    "Nature hike to scenic vistas"
+  ],
+  adventure:[
+    "Half-day adrenaline activity (zipline, rafting)",
+    "Bike rental & adventure loop",
+    "Water activity: snorkeling or surf lesson",
+    "Off-road desert/forest safari"
+  ],
+  shopping:[
+    "Explore the main bazaar or artisan market",
+    "Visit boutique streets & design stores",
+    "Souvenir hunt at local craft shops",
+    "Mall or designer outlet visit"
+  ],
+  culture:[
+    "Attend a live cultural show or folk performance",
+    "Visit art galleries & artisan workshops",
+    "Take part in a local ceremony/demo",
+    "Museum of local arts & crafts"
+  ]
+};
+
+/* ---------- Helpers ---------- */
+function randomFrom(arr){ if(!arr||arr.length===0) return "Free time / explore"; return arr[Math.floor(Math.random()*arr.length)]; }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+function escapeHtml(s){ if(!s) return ""; return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+/* ---------- Itinerary generation (offline logic) ---------- */
+function generateItineraryObj(destination, days, interests){
+  days = Math.max(1, Math.min(30, Number(days||3)));
+  const interestArray = interests.length ? interests : ["culture","food"];
+  const slotsPerDay = 3; // morning, afternoon, evening
+  const totalSlots = days * slotsPerDay;
+
+  // gather candidate activities
+  const candidate = [];
+  for(const intr of interestArray){
+    const pool = POOLS[intr] || [];
+    // push multiple to increase diversity
+    for(let i=0;i<Math.ceil(totalSlots/interestArray.length);i++){
+      candidate.push(...pool);
+    }
+  }
+  // ensure some general ones as filler
+  candidate.push(...Object.values(POOLS).flat());
+  const activities = shuffle(candidate).slice(0, totalSlots);
+
+  const dayPlans = [];
+  let idx = 0;
+  for(let d=1; d<=days; d++){
+    const morning = activities[idx++] || "Free morning to explore";
+    const afternoon = activities[idx++] || "Free afternoon to explore";
+    const evening = activities[idx++] || "Relaxing evening — try local cuisine";
+    dayPlans.push({
+      day:d,
+      slots:[
+        { time:"Morning", text: morning },
+        { time:"Afternoon", text: afternoon },
+        { time:"Evening", text: evening }
+      ]
+    });
+  }
+  return {
+    destination,
+    days,
+    created: new Date().toISOString(),
+    dayPlans
+  };
+}
+
+/* ---------- Render & Drag-Drop ---------- */
+const output = document.getElementById("output");
+let currentPlan = null;
+let dragSrc = null;
+
+function renderPlan(plan){
+  currentPlan = plan;
+  output.innerHTML = "";
+  // header card
+  const hdr = document.createElement("div");
+  hdr.className = "card card-it p-3 mb-3 fade-in";
+  hdr.innerHTML = `<div class="d-flex align-items-start gap-3">
+    <div>
+      <h4 class="mb-1" style="color:#005f8a;">${escapeHtml(plan.destination)} — ${plan.days} day trip</h4>
+      <div class="small-muted">Generated: ${new Date(plan.created).toLocaleString()}</div>
+    </div>
+  </div>`;
+  output.appendChild(hdr);
+
+  // days
+  const grid = document.createElement("div");
+  grid.className = "row g-3";
+  plan.dayPlans.forEach((dayObj, dayIndex)=>{
+    const col = document.createElement("div");
+    col.className = "col-md-6 it-day";
+    col.dataset.dayIndex = dayIndex;
+
+    const dayCard = document.createElement("div");
+    dayCard.className = "card p-3";
+    dayCard.innerHTML = `<div class=" d-flex justify-content-between align-items-start mb-2">
+      <div class="day">Day ${dayObj.day}</div>
+      <div class="small-muted">Slots: ${dayObj.slots.length}</div>
+    </div>`;
+
+    // slots container
+    const slotsContainer = document.createElement("div");
+    slotsContainer.className = "slots";
+    slotsContainer.dataset.dayIndex = dayIndex;
+
+    dayObj.slots.forEach((slot, slotIndex)=>{
+      const activity = document.createElement("div");
+      activity.className = "activity-item";
+      activity.draggable = true;
+      activity.dataset.day = dayIndex;
+      activity.dataset.slot = slotIndex;
+      activity.innerHTML = `
+        <div class="title">${escapeHtml(slot.text)}</div>
+        <div class="meta text-end mx-auto">
+          <a href="${mapLink(slot.text, plan.destination)}" target="_blank" title="Open map"style="color: #005f8a; font-size: 18px;">Map</a>
+          &nbsp; • &nbsp;
+          <a href="#" class="edit-link" data-day="${dayIndex}" data-slot="${slotIndex}"style="color: #005f8a; font-size: 18px;">Edit</a>
+        </div>
+      `;
+      // drag events
+      activity.addEventListener("dragstart", onDragStart);
+      activity.addEventListener("dragend", onDragEnd);
+      slotsContainer.appendChild(activity);
+    });
+
+    // allow drop on container
+    slotsContainer.addEventListener("dragover", onDragOver);
+    slotsContainer.addEventListener("dragleave", onDragLeave);
+    slotsContainer.addEventListener("drop", onDrop);
+
+    dayCard.appendChild(slotsContainer);
+    // quick actions
+    const actions = document.createElement("div");
+    actions.className = "mt-3 d-flex gap-2";
+    actions.innerHTML = `<button class="btn btn-sm btn-outline-secondary more" data-day="${dayIndex}" onclick="addFreeSlot(event)">Add Free Slot</button>
+                         <button class="btn btn-sm btn-outline-primary" data-day="${dayIndex}" onclick="shuffleDay(event)">Shuffle Day</button>
+                         <button class="btn btn-sm more btn-outline-danger" data-day="${dayIndex}" onclick="clearDay(event)">Clear Day</button>`;
+    dayCard.appendChild(actions);
+
+    col.appendChild(dayCard);
+    grid.appendChild(col);
+  });
+
+  output.appendChild(grid);
+
+  // attach edit link listeners (delegation)
+  output.querySelectorAll(".edit-link").forEach(a=>{
+    a.addEventListener("click", (e)=>{
+      e.preventDefault();
+      const day = Number(e.target.dataset.day);
+      const slot = Number(e.target.dataset.slot);
+      const newVal = prompt("Edit activity:", currentPlan.dayPlans[day].slots[slot].text);
+      if(newVal!=null){
+        currentPlan.dayPlans[day].slots[slot].text = newVal.trim() || "Free time";
+        renderPlan(currentPlan);
+      }
+    });
+  });
+}
+
+// drag handlers
+function onDragStart(e){
+  this.classList.add("dragging");
+  dragSrc = { day: Number(this.dataset.day), slot: Number(this.dataset.slot), text: this.querySelector(".title").innerText };
+  e.dataTransfer.setData("text/plain", JSON.stringify(dragSrc));
+}
+function onDragEnd(){ this.classList.remove("dragging"); }
+function onDragOver(e){
+  e.preventDefault();
+  this.closest(".it-day").classList.add("dragover");
+}
+function onDragLeave(e){
+  this.closest(".it-day").classList.remove("dragover");
+}
+function onDrop(e){
+  e.preventDefault();
+  this.closest(".it-day").classList.remove("dragover");
+  const payload = JSON.parse(e.dataTransfer.getData("text/plain"));
+  const targetDay = Number(this.dataset.dayIndex);
+  // find first empty or replace a slot: we'll append by swapping with first slot or push new
+  const targetSlots = currentPlan.dayPlans[targetDay].slots;
+  // if dropping onto a specific position? we will append as last slot
+  // remove source
+  const srcDaySlots = currentPlan.dayPlans[payload.day].slots;
+  // find text at src slot and remove it
+  const [moved] = srcDaySlots.splice(payload.slot, 1);
+  // ensure moved has text
+  const item = moved || { time:"", text:payload.text };
+  // push into target
+  targetSlots.push({ time: "Extra", text: item.text });
+  // normalize: ensure each day has max slots? Not necessary — we allow flexible number
+  renderPlan(currentPlan);
+}
+
+/* ---------- small actions ---------- */
+function mapLink(activity, destination){
+  const q = encodeURIComponent(activity + " " + destination);
+  return `https://www.google.com/maps/search/?api=1&query=${q}`;
+}
+function addFreeSlot(e){
+  const day = Number(e.currentTarget.dataset.day);
+  currentPlan.dayPlans[day].slots.push({ time:"Extra", text:"Free time / explore" });
+  renderPlan(currentPlan);
+}
+function shuffleDay(e){
+  const day = Number(e.currentTarget.dataset.day);
+  const arr = currentPlan.dayPlans[day].slots.map(s=>s.text);
+  shuffle(arr);
+  currentPlan.dayPlans[day].slots = arr.map(t=>({ time:"Slot", text:t }));
+  renderPlan(currentPlan);
+}
+function clearDay(e){
+  if(!confirm("Clear all activities for this day?")) return;
+  const day = Number(e.currentTarget.dataset.day);
+  currentPlan.dayPlans[day].slots = [];
+  renderPlan(currentPlan);
+}
+
+/* ---------- UI wiring ---------- */
+document.getElementById("generateBtn").addEventListener("click", ()=>{
+  const dest = (document.getElementById("dest").value || "Your destination").trim();
+  const days = Number(document.getElementById("days").value) || 3;
+  const interestsSelect = document.getElementById("interests");
+  const interests = Array.from(interestsSelect.selectedOptions).map(o=>o.value);
+  const plan = generateItineraryObj(dest, days, interests);
+  renderPlan(plan);
+});
+document.getElementById("shuffleBtn").addEventListener("click", ()=>{
+  if(!currentPlan) return alert("Generate first");
+  // shuffle all activities across plan
+  const all = currentPlan.dayPlans.flatMap(d=>d.slots.map(s=>s.text));
+  shuffle(all);
+  let idx=0;
+  for(const d of currentPlan.dayPlans){
+    for(let i=0;i<d.slots.length;i++){
+      d.slots[i].text = all[idx++] || "Free time";
+    }
+  }
+  renderPlan(currentPlan);
+});
+
+/* save / load / clear */
+document.getElementById("saveBtn").addEventListener("click", ()=>{
+  if(!currentPlan) return alert("Generate first");
+  localStorage.setItem("savedItinerary", JSON.stringify(currentPlan));
+  alert("Saved locally in your browser.");
+});
+document.getElementById("loadBtn").addEventListener("click", ()=>{
+  const raw = localStorage.getItem("savedItinerary");
+  if(!raw) return alert("No saved itinerary found.");
+  try{
+    const plan = JSON.parse(raw);
+    currentPlan = plan;
+    renderPlan(plan);
+  }catch(e){ alert("Saved data corrupted."); }
+});
+document.getElementById("clearBtn").addEventListener("click", ()=>{
+  if(!confirm("Clear generated itinerary and UI?")) return;
+  currentPlan = null;
+  output.innerHTML = "";
+  localStorage.removeItem("savedItinerary");
+});
+
+/* copy / download / print */
+document.getElementById("copyBtn").addEventListener("click", ()=>{
+  if(!currentPlan) return alert("Generate first");
+  const text = serializePlanToText(currentPlan);
+  navigator.clipboard.writeText(text).then(()=> alert("Copied to clipboard"));
+});
+document.getElementById("downloadBtn").addEventListener("click", ()=>{
+  if(!currentPlan) return alert("Generate first");
+  const text = serializePlanToText(currentPlan);
+  const a = document.createElement("a");
+  a.href = "data:text/plain;charset=utf-8," + encodeURIComponent(text);
+  a.download = `${currentPlan.destination}-itinerary.txt`;
+  document.body.appendChild(a); a.click(); a.remove();
+});
+document.getElementById("printBtn").addEventListener("click", ()=> {
+  if(!currentPlan) return alert("Generate first");
+  // open a print window with formatted text
+  const w = window.open("", "_blank");
+  w.document.write("<html><head><title>Itinerary</title>");
+  w.document.write("<link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css' rel='stylesheet'>");
+  w.document.write("</head><body style='padding:20px;'>");
+  w.document.write(`<h2>${escapeHtml(currentPlan.destination)} — ${currentPlan.days} day trip</h2>`);
+  currentPlan.dayPlans.forEach(d=>{
+    w.document.write(`<h4>Day ${d.day}</h4>`);
+    d.slots.forEach(s=>{
+      w.document.write(`<div><strong>${escapeHtml(s.time)}:</strong> ${escapeHtml(s.text)}</div>`);
+    });
+    w.document.write("<hr/>");
+  });
+  w.document.write("</body></html>");
+  w.document.close();
+  w.print();
+});
+
+/* ---------- serialization ---------- */
+function serializePlanToText(plan){
+  let s = `Itinerary for ${plan.destination} — ${plan.days} days\nGenerated: ${new Date(plan.created).toLocaleString()}\n\n`;
+  plan.dayPlans.forEach(d=>{
+    s += `Day ${d.day}:\n`;
+    d.slots.forEach(slt=>{
+      s += ` - ${slt.time}: ${slt.text}\n`;
+    });
+    s += "\n";
+  });
+  return s;
+}
+
+/* ---------- On load example ---------- */
+window.addEventListener("load", ()=>{
+  document.getElementById("dest").value = "Lisbon";
+  const sel = document.getElementById("interests");
+  for(const opt of sel.options) if(["food","culture","history"].includes(opt.value)) opt.selected = true;
+  // auto generate initial plan
+  document.getElementById("generateBtn").click();
+});
+ const fromDropdown = document.getElementById("fromCurrency");
+    const toDropdown = document.getElementById("toCurrency");
+
+    // Function to load all currencies in dropdowns
+    async function loadCurrencies() {
+      try {
+        const res = await fetch("https://api.exchangerate-api.com/v4/latest/USD");
+        const data = await res.json();
+
+        const currencies = Object.keys(data.rates);
+
+        currencies.forEach(currency => {
+          let option1 = document.createElement("option");
+          option1.value = currency;
+          option1.text = currency;
+          fromDropdown.appendChild(option1);
+
+          let option2 = document.createElement("option");
+          option2.value = currency;
+          option2.text = currency;
+          toDropdown.appendChild(option2);
+        });
+
+        // Default values
+        fromDropdown.value = "USD";
+        toDropdown.value = "PKR";
+      } catch (error) {
+        console.error("Error loading currencies", error);
+      }
+    }
+
+    // Conversion function
+    async function convertCurrency() {
+      const amount = document.getElementById("amount").value;
+      const from = fromDropdown.value;
+      const to = toDropdown.value;
+
+      if (!amount || amount <= 0) {
+        document.getElementById("result").innerHTML = `<p class="text-danger">Enter a valid amount</p>`;
+        return;
+      }
+
+      const url = `https://api.exchangerate-api.com/v4/latest/${from}`;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+
+        const rate = data.rates[to];
+        const converted = (amount * rate).toFixed(2);
+
+        document.getElementById("result").innerHTML = `<h4>${amount} ${from} = ${converted} ${to}</h4>`;
+      } catch (error) {
+        document.getElementById("result").innerHTML = `<p class="text-danger">Error fetching rates</p>`;
+      }
+    }
+
+    // Load currencies on page load
+    loadCurrencies();
+
+// Current page ka naam nikalna
+  const currentPath = window.location.pathname.split("/").pop();
+
+  // Sare navbar links lena
+  const navLinks = document.querySelectorAll(".navbar .nav-link");
+
+  navLinks.forEach(link => {
+    // Agar href match kare current page se -> active class lagao
+    if (link.getAttribute("href") === currentPath || 
+        (currentPath === "" && link.getAttribute("href") === "index.html")) {
+      link.classList.add("active");
+    }
+  });
+
+  // scroll to top
+    const scrollBtn = document.getElementById("scrollTopBtn");
+    window.onscroll = function() {
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        scrollBtn.style.display = "block";
+      } else {
+        scrollBtn.style.display = "none";
+      }
+    };
+    function scrollToTop() {
+      window.scrollTo({top: 0, behavior: "smooth"});
+    }
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>

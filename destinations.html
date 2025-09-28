@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - Travel Smart</title>
+     <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Bootstrap Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm">
+  <div class="container">
+    
+    <!-- Brand -->
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="images/travel logo.png" alt="Logo" style="width: 75px;">
+    </a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="destinations.html">Destinations</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="tours.html">Tours</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="accommodations.html">Hotels</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="transport.html">Transport</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="feedback.html">Feedback</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="chat.html">ChatBot</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+      </ul>
+      <a href="tripplanner.html" class="btn-secondary">Trip Planner</a>
+
+    </div>
+  </div>
+</nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Explore Destinations</h1>
+            <p>Discover amazing places around the world</p>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label for="continent-filter">Continent</label>
+                    <select id="continent-filter">
+                        <option value="">All Continents</option>
+                        <option value="Asia">Asia</option>
+                        <option value="Europe">Europe</option>
+                        <option value="North America">North America</option>
+                        <option value="South America">South America</option>
+                        <option value="Africa">Africa</option>
+                        <option value="Oceania">Oceania</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="price-filter">Price Range</label>
+                    <select id="price-filter">
+                        <option value="">All Prices</option>
+                        <option value="0-500">Under $500</option>
+                        <option value="500-1000">$500 - $1000</option>
+                        <option value="1000-2000">$1000 - $2000</option>
+                        <option value="2000+">$2000+</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="rating-filter">Rating</label>
+                    <select id="rating-filter">
+                        <option value="">All Ratings</option>
+                        <option value="4.5">4.5+ Stars</option>
+                        <option value="4.0">4.0+ Stars</option>
+                        <option value="3.5">3.5+ Stars</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="sort-filter">Sort By</label>
+                    <select id="sort-filter">
+                        <option value="name">Name</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Rating</option>
+                        <option value="popularity">Popularity</option>
+                    </select>
+                </div>
+                
+                <button class="filter-btn" onclick="applyFilters()">
+                    <i class="fas fa-filter"></i>
+                    Apply Filters
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section">
+        <div class="container">
+          <section class="results-section">
+    <div class="container">
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-8">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Search for a destination..." id="destinations-search-input">
+                    <button class="btn" type="button" id="destinations-search-btn" style="background-color: #0891b2; color: white;">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-header">
+            <h2 id="results-count">Loading destinations...</h2>
+            </div>
+
+        <div class="destinations-container" id="destinations-container">
+            </div>
+
+        </div>
+</section>
+            <div class="results-header">
+                <h2 id="results-count">Loading destinations...</h2>
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="grid">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="view-btn" data-view="list">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- <div class="destinations-container" id="destinations-container">
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+            </div> -->
+            
+            <div class="pagination" id="pagination">
+                <!-- Pagination will be generated dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <div class="container py-5">
+    <h2 class="text-center text-primary mb-4">🌍 Explore City Information</h2>
+    <div class="row">
+      <div class="col-md-6 mx-auto">
+        <input type="text" id="city-input" class="form-control mb-3" placeholder="Enter a city (e.g. Paris)">
+        <button class="btn btn-primary w-100 fw-bold" onclick="getCityData()">Search</button>
+        <div id="results" class="mt-4"></div>
+      </div>
+    </div>
+  </div>
+<!-- Scroll to top -->
+  <button id="scrollTopBtn" onclick="scrollToTop()" class="btn btn-primary rounded-circle shadow">
+    ⬆
+  </button>
+    <!-- Footer Start -->
+<footer class=" text-white mt-5">
+  <div class="container py-5">
+
+    <div class="row text-center text-md-start align-items-start mb-4">
+      
+      <!-- Logo -->
+      <div class="col-md-4 mb-4">
+        <img src="images/travel logo.png" alt="WanderNest Logo" class="img-fluid" style="max-height: 200px;">
+      </div>
+
+      <!-- About -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase fw-semibold mb-3 text-dark">About WanderNest</h5>
+        <p>
+          WanderNest is your go-to travel agency for unforgettable getaways. 
+          From scenic escapes to city adventures, we plan every detail so you 
+          can travel stress-free and create lasting memories.
+        </p>
+        <p class="mt-2"><strong>Shop Timing:</strong> Mon - Sat: 10:00 AM - 9:00 PM</p>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase fw-semibold mb-3 text-dark">Contact Information</h5>
+        <p>📍 123 Market Street, Lahore, Pakistan</p>
+        <p>📞 +92 313 4589123</p>
+        <p>✉️ support@wandernest.com</p>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <div class="row text-center text-md-start">
+      
+      <!-- Customer Service -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Company</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+          <li><a href="#" class="text-white text-decoration-none">About</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Legal</h6>
+        <ul class="list-unstyled">
+          <li><a href="Transport.html" class="text-white text-decoration-none">Transport</a></li>
+          <li><a href="privacy.html" class="text-white text-decoration-none">Privacy Policy</a></li>
+                    <li><a href="sitemap.html" class="text-white text-decoration-none">SiteMap</a></li>
+
+        </ul>
+      </div>
+
+      <!-- Categories -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Explore</h6>
+        <ul class="list-unstyled">
+          <li><a href="destinations.html" class="text-white text-decoration-none">Destinations</a></li>
+          <li><a href="tours.html" class="text-white text-decoration-none">Tour</a></li>
+          <li><a href="accommodations.html" class="text-white text-decoration-none">Hotels</a></li>
+        </ul>
+      </div>
+
+      <!-- Connect -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Connect With Us</h6>
+        <ul class="list-unstyled">
+          <li><a href="mailto:support@wandernest.com" class="text-white text-decoration-none">Email: support@wandernest.com</a></li>
+          <li>Phone: +92 313 4589123</li>
+          <li>Facebook | Instagram | Twitter</li>
+          <li>Live Chat (10 AM - 9 PM)</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <div class="text-center">
+      <p class="mb-0 small">&copy; 2025 WanderNest. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+<!-- Footer End -->
+ <script> // Current page ka naam nikalna
+  const currentPath = window.location.pathname.split("/").pop();
+
+  // Sare navbar links lena
+  const navLinks = document.querySelectorAll(".navbar .nav-link");
+
+  navLinks.forEach(link => {
+    // Agar href match kare current page se -> active class lagao
+    if (link.getAttribute("href") === currentPath || 
+        (currentPath === "" && link.getAttribute("href") === "index.html")) {
+      link.classList.add("active");
+    }
+  });
+   async function getCityData() {
+      const city = document.getElementById("city-input").value.trim();
+      const resultsDiv = document.getElementById("results");
+
+      if (!city) {
+        resultsDiv.innerHTML = `<p class="text-danger">⚠️ Please enter a city name.</p>`;
+        return;
+      }
+
+      resultsDiv.innerHTML = `<p class="text-dark">🔍 Searching info about ${city}...</p>`;
+
+      try {
+        // ✅ Wikipedia API for city info
+        const wikiUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(city)}`;
+        const wikiRes = await fetch(wikiUrl);
+        const wikiData = await wikiRes.json();
+
+        // ✅ Attractions API (Wikipedia search)
+        const attractionsUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=Tourist%20attractions%20in%20${encodeURIComponent(city)}&format=json&origin=*`;
+        const attrRes = await fetch(attractionsUrl);
+        const attrData = await attrRes.json();
+
+        let attractionsList = "";
+        if (attrData.query && attrData.query.search.length > 0) {
+          attractionsList = "<ul>";
+          for (let a of attrData.query.search.slice(0, 5)) {
+            attractionsList += `<li>${a.title}</li>`;
+          }
+          attractionsList += "</ul>";
+        } else {
+          attractionsList = "<p>No major attractions found.</p>";
+        }
+
+        // ✅ Culture & Food Section
+        const cultureUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=Culture%20and%20food%20of%20${encodeURIComponent(city)}&format=json&origin=*`;
+        const cultureRes = await fetch(cultureUrl);
+        const cultureData = await cultureRes.json();
+
+        let cultureInfo = "<p>No cultural info found.</p>";
+        if (cultureData.query && cultureData.query.search.length > 0) {
+          // Take more snippet text for detail
+          const combinedText = cultureData.query.search
+            .slice(0, 2)
+            .map(item => item.snippet.replace(/<\/?[^>]+(>|$)/g, ""))
+            .join(" ... ");
+          cultureInfo = `<p>${combinedText}...</p>`;
+        }
+
+        if (wikiData.title && !wikiData.title.includes("Not found")) {
+          resultsDiv.innerHTML = `
+            <div class="city-card">
+              <h3>${wikiData.title}</h3>
+              ${wikiData.thumbnail ? `<img src="${wikiData.thumbnail.source}" class="img-fluid city-img">` : ""}
+              <p>${wikiData.extract}</p>
+              <a href="${wikiData.content_urls.desktop.page}" target="_blank" class="btn btn-primary mb-3">Read More</a>
+
+              <div class="attractions-box">
+                <h5>🏞️ Top Attractions in ${city}</h5>
+                ${attractionsList}
+              </div>
+
+              <div class="culture-box">
+                <h5>🍲 Culture & Food of ${city}</h5>
+                ${cultureInfo}
+              </div>
+            </div>
+          `;
+        } else {
+          resultsDiv.innerHTML = `<p class="text-danger">❌ No information found for "${city}".</p>`;
+        }
+
+      } catch (error) {
+        resultsDiv.innerHTML = `<p class="text-danger">⚠️ Error fetching data.</p>`;
+      }
+    }
+
+    // scroll to top
+    const scrollBtn = document.getElementById("scrollTopBtn");
+    window.onscroll = function() {
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        scrollBtn.style.display = "block";
+      } else {
+        scrollBtn.style.display = "none";
+      }
+    };
+    function scrollToTop() {
+      window.scrollTo({top: 0, behavior: "smooth"});
+    }
+  </script>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/destinations.js"></script>
+</body>
+</html>

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Travel Smart</title>
+     <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<style>
+   .error {
+    border: 2px solid #e11d48 !important;
+    background: #fff5f5;
+  }
+  .valid {
+    border: 2px solid #10b981 !important;
+    background: #f0fdf4;
+  }
+  .error-message {
+    color: #e11d48;
+    font-size: 13px;
+    margin-top: 4px;
+    padding: 0;
+  }
+  .success-message {
+    background: #ecfdf5;
+    color: #047857;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+</style>
+<body>
+   <!-- Bootstrap Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm">
+  <div class="container">
+    
+    <!-- Brand -->
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="images/travel logo.png" alt="Logo" style="width: 75px;">
+    </a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="destinations.html">Destinations</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="tours.html">Tours</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="accommodations.html">Hotels</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="transport.html">Transport</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="feedback.html">Feedback</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="chat.html">ChatBot</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+      </ul>
+      <a href="tripplanner.html" class="btn-secondary">Trip Planner</a>
+
+    </div>
+  </div>
+</nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p>We're here to help you plan your perfect journey</p>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <main class="contact-content">
+        <!-- Contact Information -->
+        <section class="contact-info">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-details">
+                        <h2>Get in Touch</h2>
+                        <p>Have questions about your next adventure? Our travel experts are here to help you every step of the way. Reach out to us through any of the channels below.</p>
+                        
+                        <div class="contact-methods">
+                            <div class="contact-method">
+                                <div class="method-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="method-info">
+                                    <h4>Phone Support</h4>
+                                    <p>+1 (555) 123-4567</p>
+                                    <span>Available 24/7</span>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <div class="method-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="method-info">
+                                    <h4>Email Support</h4>
+                                    <p>support@travelsmart.com</p>
+                                    <span>Response within 24 hours</span>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <div class="method-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="method-info">
+                                    <h4>Office Address</h4>
+                                    <p>123 Travel Street<br>Adventure City, AC 12345</p>
+                                    <span>Mon-Fri: 9AM-6PM</span>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <div class="method-icon">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <div class="method-info">
+                                    <h4>Live Chat</h4>
+                                    <p>Chat with our experts</p>
+                                    <span>Available 24/7</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form-section">
+  <div class="contact-form-container">
+    <h3>Send us a Message</h3>
+
+    <form id="contact-form" class="contact-form" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="first-name">First Name *</label>
+          <input type="text" id="first-name" name="firstName" required>
+          <small class="error-message"></small>
+        </div>
+        <div class="form-group">
+          <label for="last-name">Last Name *</label>
+          <input type="text" id="last-name" name="lastName" required>
+          <small class="error-message"></small>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" required>
+          <small class="error-message"></small>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" required>
+          <small class="error-message"></small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Subject *</label>
+        <select id="subject" name="subject" required>
+          <option value="">Select a subject</option>
+          <option value="general">General Inquiry</option>
+          <option value="booking">Booking Assistance</option>
+          <option value="destinations">Destination Information</option>
+          <option value="tours">Tour Packages</option>
+          <option value="accommodations">Accommodation Help</option>
+          <option value="transport">Transportation</option>
+          <option value="technical">Technical Support</option>
+          <option value="feedback">Feedback</option>
+          <option value="partnership">Partnership Opportunities</option>
+        </select>
+        <small class="error-message"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message *</label>
+        <textarea id="message" name="message" rows="6" required placeholder="Tell us how we can help you..."></textarea>
+        <small class="error-message"></small>
+      </div>
+
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="newsletter" name="newsletter">
+          <span class="checkmark"></span>
+          Subscribe to our newsletter for travel tips and exclusive offers
+        </label>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        <i class="fas fa-paper-plane"></i>
+        Send Message
+      </button>
+    </form>
+  </div>
+</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="container">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>How do I book a trip through Travel Smart?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Browse our destinations, select your preferred tour or accommodation, and follow the booking process. Our team will assist you with confirmation and payment details.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>What payment methods do you accept?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We accept all major credit cards, PayPal, bank transfers, and various digital payment methods. Payment options may vary by destination and service provider.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>Can I cancel or modify my booking?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Cancellation and modification policies vary by service provider. Please check the specific terms for your booking or contact our support team for assistance.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>Do you provide travel insurance?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We partner with leading travel insurance providers to offer comprehensive coverage options. We highly recommend purchasing travel insurance for your protection.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>How far in advance should I book?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We recommend booking 2-3 months in advance for international trips and 4-6 weeks for domestic travel. However, we can often accommodate last-minute bookings.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>Do you offer group discounts?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes! We offer special rates for groups of 10 or more travelers. Contact our group travel specialists for customized packages and pricing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Office Hours -->
+        <section class="office-hours">
+            <div class="container">
+                <h2>Office Hours & Support</h2>
+                <div class="hours-grid">
+                    <div class="hours-item">
+                        <h4>Customer Support</h4>
+                        <div class="hours-details">
+                            <div class="hours-row">
+                                <span>Phone & Live Chat:</span>
+                                <span>24/7 Available</span>
+                            </div>
+                            <div class="hours-row">
+                                <span>Email Support:</span>
+                                <span>24/7 (Response within 24hrs)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hours-item">
+                        <h4>Office Hours</h4>
+                        <div class="hours-details">
+                            <div class="hours-row">
+                                <span>Monday - Friday:</span>
+                                <span>9:00 AM - 6:00 PM</span>
+                            </div>
+                            <div class="hours-row">
+                                <span>Saturday:</span>
+                                <span>10:00 AM - 4:00 PM</span>
+                            </div>
+                            <div class="hours-row">
+                                <span>Sunday:</span>
+                                <span>Closed</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hours-item">
+                        <h4>Emergency Support</h4>
+                        <div class="hours-details">
+                            <div class="hours-row">
+                                <span>Travel Emergencies:</span>
+                                <span>24/7 Hotline</span>
+                            </div>
+                            <div class="hours-row">
+                                <span>Emergency Number:</span>
+                                <span>+1 (555) 911-HELP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+<!-- Scroll to top -->
+  <button id="scrollTopBtn" onclick="scrollToTop()" class="btn btn-primary rounded-circle shadow">
+    ⬆
+  </button>
+   <!-- Footer Start -->
+<footer class=" text-white mt-5">
+  <div class="container py-5">
+
+    <div class="row text-center text-md-start align-items-start mb-4">
+      
+      <!-- Logo -->
+      <div class="col-md-4 mb-4">
+        <img src="images/travel logo.png" alt="WanderNest Logo" class="img-fluid" style="max-height: 200px;">
+      </div>
+
+      <!-- About -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase fw-semibold mb-3 text-dark">About WanderNest</h5>
+        <p>
+          WanderNest is your go-to travel agency for unforgettable getaways. 
+          From scenic escapes to city adventures, we plan every detail so you 
+          can travel stress-free and create lasting memories.
+        </p>
+        <p class="mt-2"><strong>Shop Timing:</strong> Mon - Sat: 10:00 AM - 9:00 PM</p>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase fw-semibold mb-3 text-dark">Contact Information</h5>
+        <p>📍 123 Market Street, Lahore, Pakistan</p>
+        <p>📞 +92 313 4589123</p>
+        <p>✉️ support@wandernest.com</p>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <div class="row text-center text-md-start">
+      
+      <!-- Customer Service -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Company</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+          <li><a href="#" class="text-white text-decoration-none">About</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Legal</h6>
+        <ul class="list-unstyled">
+          <li><a href="Transport.html" class="text-white text-decoration-none">Transport</a></li>
+          <li><a href="privacy.html" class="text-white text-decoration-none">Privacy Policy</a></li>
+                    <li><a href="sitemap.html" class="text-white text-decoration-none">SiteMap</a></li>
+
+        </ul>
+      </div>
+
+      <!-- Categories -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Explore</h6>
+        <ul class="list-unstyled">
+          <li><a href="destinations.html" class="text-white text-decoration-none">Destinations</a></li>
+          <li><a href="tours.html" class="text-white text-decoration-none">Tour</a></li>
+          <li><a href="accommodations.html" class="text-white text-decoration-none">Hotels</a></li>
+        </ul>
+      </div>
+
+      <!-- Connect -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Connect With Us</h6>
+        <ul class="list-unstyled">
+          <li><a href="mailto:support@wandernest.com" class="text-white text-decoration-none">Email: support@wandernest.com</a></li>
+          <li>Phone: +92 313 4589123</li>
+          <li>Facebook | Instagram | Twitter</li>
+          <li>Live Chat (10 AM - 9 PM)</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <div class="text-center">
+      <p class="mb-0 small">&copy; 2025 WanderNest. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+<!-- Footer End -->
+
+<script> // Current page ka naam nikalna
+  const currentPath = window.location.pathname.split("/").pop();
+
+  // Sare navbar links lena
+  const navLinks = document.querySelectorAll(".navbar .nav-link");
+
+  navLinks.forEach(link => {
+    // Agar href match kare current page se -> active class lagao
+    if (link.getAttribute("href") === currentPath || 
+        (currentPath === "" && link.getAttribute("href") === "index.html")) {
+      link.classList.add("active");
+    }
+  });
+  const form = document.getElementById("contact-form");
+  const successMessage = document.getElementById("contact-success-message");
+
+  const patterns = {
+    firstName: /^[A-Za-z]{2,}$/,         // only letters, min 2
+    lastName: /^[A-Za-z]{2,}$/,          // only letters, min 2
+    email: /^[^ ]+@[^ ]+\.[a-z]{2,3}$/,  // simple email regex
+    phone: /^[0-9]{10,15}$/,             // 10-15 digits
+    message: /^.{10,}$/                  // min 10 chars
+  };
+
+  function validateField(input) {
+    const field = input.name;
+    const value = input.value.trim();
+    const errorMsg = input.parentElement.querySelector(".error-message");
+
+    if (patterns[field]) {
+      if (!patterns[field].test(value)) {
+        input.classList.add("error");
+        input.classList.remove("valid");
+        errorMsg.innerText = getErrorMessage(field);
+        return false;
+      } else {
+        input.classList.remove("error");
+        input.classList.add("valid");
+        errorMsg.innerText = "";
+        return true;
+      }
+    }
+
+    // For subject dropdown
+    if (field === "subject") {
+      if (value === "") {
+        input.classList.add("error");
+        input.classList.remove("valid");
+        errorMsg.innerText = "Please select a subject.";
+        return false;
+      } else {
+        input.classList.remove("error");
+        input.classList.add("valid");
+        errorMsg.innerText = "";
+        return true;
+      }
+    }
+
+    return true;
+  }
+
+  function getErrorMessage(field) {
+    switch (field) {
+      case "firstName":
+        return "First name must have only letters.";
+      case "lastName":
+        return "Last name must have only letters.";
+      case "email":
+        return "Enter a valid email address.";
+      case "phone":
+        return "Phone must be 10-15 digits.";
+      case "message":
+        return "Message must be at least 10 characters.";
+      default:
+        return "Invalid input.";
+    }
+  }
+
+  // prevent numbers in first and last name
+  document.getElementById("first-name").addEventListener("input", e => {
+    e.target.value = e.target.value.replace(/[^A-Za-z]/g, "");
+  });
+  document.getElementById("last-name").addEventListener("input", e => {
+    e.target.value = e.target.value.replace(/[^A-Za-z]/g, "");
+  });
+
+  // live validation
+  document.querySelectorAll("#contact-form input, #contact-form textarea, #contact-form select")
+    .forEach(input => {
+      input.addEventListener("input", () => validateField(input));
+      input.addEventListener("blur", () => validateField(input));
+    });
+
+  // form submit
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    let isFormValid = true;
+
+    document.querySelectorAll("#contact-form input, #contact-form textarea, #contact-form select")
+      .forEach(input => {
+        if (!validateField(input)) {
+          isFormValid = false;
+        }
+      });
+
+    if (isFormValid) {
+      successMessage.style.display = "block";
+      form.reset();
+      document.querySelectorAll(".valid").forEach(el => el.classList.remove("valid"));
+    }
+  });
+  // scroll to top
+    const scrollBtn = document.getElementById("scrollTopBtn");
+    window.onscroll = function() {
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        scrollBtn.style.display = "block";
+      } else {
+        scrollBtn.style.display = "none";
+      }
+    };
+    function scrollToTop() {
+      window.scrollTo({top: 0, behavior: "smooth"});
+    }
+  </script>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/contact.js"></script>
+</body>
+</html>

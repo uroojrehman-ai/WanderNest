@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Options - Travel Smart</title>
+     <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+ <style>
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    }
+    #scrollTopBtn {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1050; /* bootstrap modal z-index is 1050 */
+    }
+  </style>
+<body>
+   <!-- Bootstrap Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm">
+  <div class="container">
+    
+    <!-- Brand -->
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="images/travel logo.png" alt="Logo" style="width: 75px;">
+    </a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="destinations.html">Destinations</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="tours.html">Tours</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="accommodations.html">Hotels</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="transport.html">Transport</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="feedback.html">Feedback</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="chat.html">ChatBot</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+      </ul>
+      <a href="tripplanner.html" class="btn-secondary">Trip Planner</a>
+
+    </div>
+  </div>
+</nav>
+
+    <!-- Header -->
+  <header class=" text-center shadow box page-header">
+    <h1 class="display-5 fw-bold">Global Transport Explorer</h1>
+    <p class="mb-0" style="color: #6b7280;font-size: 1.2rem;">Search, filter, and explore transport options worldwide</p>
+  </header>
+
+  <!-- Filters -->
+  <section class="bg-white shadow-sm py-3">
+    <div class="container d-flex flex-wrap justify-content-center gap-3">
+      <select id="countryFilter" class="form-select w-auto">
+        <option value="">🌍 All Countries</option>
+      </select>
+      <select id="sortFilter" class="form-select w-auto">
+        <option value="">🔽 Sort by</option>
+        <option value="priceLow">Price: Low → High</option>
+        <option value="priceHigh">Price: High → Low</option>
+        <option value="qualityHigh">Quality: High → Low</option>
+        <option value="qualityLow">Quality: Low → High</option>
+      </select>
+      <input id="searchBox" type="text" placeholder="🔍 Search transport..." class="form-control w-50" />
+      <button onclick="resetFilters()" class="btn btn-danger">Reset</button>
+    </div>
+  </section>
+
+  <!-- Cards -->
+  <main class="container my-4">
+    <div id="cardContainer" class="row g-4">
+      <!-- JS ke through cards add honge -->
+    </div>
+  </main>
+
+  <!-- Scroll to top -->
+  <button id="scrollTopBtn" onclick="scrollToTop()" class="btn btn-primary rounded-circle shadow">
+    ⬆
+  </button>
+    <!-- Footer Start -->
+<footer class=" text-white mt-5">
+  <div class="container py-5">
+
+    <div class="row text-center text-md-start align-items-start mb-4">
+      
+      <!-- Logo -->
+      <div class="col-md-4 mb-4">
+        <img src="images/travel logo.png" alt="WanderNest Logo" class="img-fluid" style="max-height: 200px;">
+      </div>
+
+      <!-- About -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase fw-semibold mb-3 text-dark">About WanderNest</h5>
+        <p>
+          WanderNest is your go-to travel agency for unforgettable getaways. 
+          From scenic escapes to city adventures, we plan every detail so you 
+          can travel stress-free and create lasting memories.
+        </p>
+        <p class="mt-2"><strong>Shop Timing:</strong> Mon - Sat: 10:00 AM - 9:00 PM</p>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase fw-semibold mb-3 text-dark">Contact Information</h5>
+        <p>📍 123 Market Street, Lahore, Pakistan</p>
+        <p>📞 +92 313 4589123</p>
+        <p>✉️ support@wandernest.com</p>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <div class="row text-center text-md-start">
+      
+      <!-- Customer Service -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Company</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+          <li><a href="#" class="text-white text-decoration-none">About</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Legal</h6>
+        <ul class="list-unstyled">
+          <li><a href="Transport.html" class="text-white text-decoration-none">Transport</a></li>
+          <li><a href="privacy.html" class="text-white text-decoration-none">Privacy Policy</a></li>
+                    <li><a href="sitemap.html" class="text-white text-decoration-none">SiteMap</a></li>
+        </ul>
+      </div>
+
+      <!-- Categories -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Explore</h6>
+        <ul class="list-unstyled">
+          <li><a href="destinations.html" class="text-white text-decoration-none">Destinations</a></li>
+          <li><a href="tours.html" class="text-white text-decoration-none">Tour</a></li>
+          <li><a href="accommodations.html" class="text-white text-decoration-none">Hotels</a></li>
+        </ul>
+      </div>
+
+      <!-- Connect -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Connect With Us</h6>
+        <ul class="list-unstyled">
+          <li><a href="mailto:support@wandernest.com" class="text-white text-decoration-none">Email: support@wandernest.com</a></li>
+          <li>Phone: +92 313 4589123</li>
+          <li>Facebook | Instagram | Twitter</li>
+          <li>Live Chat (10 AM - 9 PM)</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <div class="text-center">
+      <p class="mb-0 small">&copy; 2025 WanderNest. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+<!-- Footer End -->
+  <script>
+   const transports = [
+  // ---------------- Pakistan ----------------
+  {
+    country: "Pakistan",
+    name: "Daewoo Express",
+    price: 25,
+    quality: 8,
+    description: "Comfortable long-route buses with air conditioning.",
+    image: "images/Daewoo Express.jpg"
+  },
+  {
+    country: "Pakistan",
+    name: "Pakistan Railways",
+    price: 15,
+    quality: 6,
+    description: "Budget-friendly trains connecting major cities.",
+    image: "images/Pakistan Railways.jpg"
+  },
+  {
+    country: "Pakistan",
+    name: "Careem Ride",
+    price: 10,
+    quality: 9,
+    description: "Affordable app-based taxi service.",
+    image: "images/Careem Ride.jpg"
+  },
+
+  // ---------------- Japan ----------------
+  {
+    country: "Japan",
+    name: "Shinkansen Bullet Train",
+    price: 120,
+    quality: 10,
+    description: "World-famous high-speed trains with top comfort.",
+    image: "images/Shinkansen Bullet Train.jpg"
+  },
+  {
+    country: "Japan",
+    name: "Tokyo Metro",
+    price: 5,
+    quality: 9,
+    description: "Efficient and clean underground metro system.",
+    image: "images/Tokyo Metro.jpg"
+  },
+  {
+    country: "Japan",
+    name: "Airport Limousine Bus",
+    price: 25,
+    quality: 8,
+    description: "Comfortable bus service from airports to cities.",
+    image: "images/Airport Limousine Bus.jpg"
+  },
+
+  // ---------------- UAE ----------------
+  {
+    country: "UAE",
+    name: "Dubai Metro",
+    price: 7,
+    quality: 9,
+    description: "Driverless modern metro with luxury class.",
+    image: "images/Dubai Metro.jpg"
+  },
+  {
+    country: "UAE",
+    name: "Luxury Taxis",
+    price: 20,
+    quality: 9,
+    description: "Air-conditioned and premium ride experience.",
+    image: "images/Luxury Taxis.jpg"
+  },
+  {
+    country: "UAE",
+    name: "Intercity Buses",
+    price: 12,
+    quality: 7,
+    description: "Economical transport between Emirates.",
+    image: "images/Intercity Buses.jpg"
+  },
+
+  // ---------------- USA ----------------
+  {
+    country: "USA",
+    name: "Greyhound Buses",
+    price: 40,
+    quality: 7,
+    description: "Affordable cross-state bus network.",
+    image: "images/Greyhound Buses.jpg"
+  },
+  {
+    country: "USA",
+    name: "Amtrak Trains",
+    price: 80,
+    quality: 8,
+    description: "National passenger rail service across the US.",
+    image: "images/Amtrak Trains.jpg"
+  },
+  {
+    country: "USA",
+    name: "Yellow Taxi NYC",
+    price: 15,
+    quality: 8,
+    description: "Iconic taxis in New York City streets.",
+    image: "images/Yellow Taxi NYC.jpg"
+  },
+
+  // ---------------- France ----------------
+  {
+    country: "France",
+    name: "TGV High-Speed Train",
+    price: 100,
+    quality: 10,
+    description: "Fastest way to travel between French cities.",
+    image: "images/TGV High-Speed Train.jpg"
+  },
+  {
+    country: "France",
+    name: "Paris Metro",
+    price: 4,
+    quality: 8,
+    description: "Efficient and budget-friendly local metro.",
+    image: "images/Paris Metro.jpg"
+  },
+  {
+    country: "France",
+    name: "Eurolines Coaches",
+    price: 30,
+    quality: 7,
+    description: "Cheap long-distance bus service in Europe.",
+    image: "images/Eurolines Coaches.jpg"
+  },
+
+  // ---------------- China ----------------
+  {
+    country: "China",
+    name: "High-Speed Rail (HSR)",
+    price: 90,
+    quality: 9,
+    description: "Largest high-speed rail network in the world.",
+    image: "images/High-Speed Rail.jpg"
+  },
+  {
+    country: "China",
+    name: "Beijing Subway",
+    price: 3,
+    quality: 8,
+    description: "Massive metro system in Beijing.",
+    image: "images/Beijing Subway.jpg"
+  },
+  {
+    country: "China",
+    name: "Didi Taxi",
+    price: 8,
+    quality: 8,
+    description: "App-based ride-hailing service across China.",
+    image: "images/Didi Taxi.jpg"
+  },
+
+  // ---------------- South Korea ----------------
+  {
+    country: "South Korea",
+    name: "KTX Bullet Train",
+    price: 70,
+    quality: 9,
+    description: "High-speed trains connecting Seoul to Busan.",
+    image: "images/KTX Bullet Train.jpg"
+  },
+  {
+    country: "South Korea",
+    name: "Seoul Metro",
+    price: 2,
+    quality: 9,
+    description: "Extensive metro with modern facilities.",
+    image: "images/Seoul Metro.jpg"
+  },
+  {
+    country: "South Korea",
+    name: "Airport Limousine Bus",
+    price: 15,
+    quality: 8,
+    description: "Airport transfers with luxury seating.",
+    image: "images/Airport Limousine Bus.jpg"
+  },
+
+
+
+  // ---------------- Germany ----------------
+  {
+    country: "Germany",
+    name: "ICE High-Speed Train",
+    price: 95,
+    quality: 10,
+    description: "Intercity Express trains across Germany.",
+    image: "images/ICE High-Speed Train.jpg"
+  },
+  {
+    country: "Germany",
+    name: "Berlin U-Bahn",
+    price: 3,
+    quality: 9,
+    description: "Efficient underground metro in Berlin.",
+    image: "images/Berlin U-Bahn.jpg"
+  },
+  {
+    country: "Germany",
+    name: "FlixBus",
+    price: 20,
+    quality: 8,
+    description: "Popular low-cost intercity bus service.",
+    image: "images/FlixBus.jpg"
+  },
+
+
+];
+
+
+    // populate country dropdown
+    const countrySet = [...new Set(transports.map(t => t.country))];
+    const countryFilter = document.getElementById("countryFilter");
+    countrySet.forEach(c => {
+      const opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = c;
+      countryFilter.appendChild(opt);
+    });
+
+    function renderCards(list) {
+  const container = document.getElementById("cardContainer");
+  container.innerHTML = "";
+  list.forEach(item => {
+    const card = `
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm rounded">
+           <a href="transport-detail.html?name=${encodeURIComponent(item.name)}"><img src="${item.image}" class="card-img-top" style="height: 220px; object-fit: cover;" alt="${item.name}" />
+              </a>
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">${item.name}</h5>
+            <p class="text-muted small mb-1">🌍 ${item.country}</p>
+            <p class="card-text flex-grow-1">${item.description}</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="text-primary fw-bold">$${item.price}</span>
+              <span class="text-warning">⭐ ${item.quality}/10</span>
+            </div>
+            <div class="mt-3 text-center">
+             
+             
+            </div>
+          </div>
+        </div>
+      </div>
+
+    `;
+    container.innerHTML += card;
+  });
+}
+
+
+
+    // initial render
+    renderCards(transports);
+
+    // Filters
+    function applyFilters() {
+      let filtered = [...transports];
+      const country = countryFilter.value;
+      const sort = document.getElementById("sortFilter").value;
+      const search = document.getElementById("searchBox").value.toLowerCase();
+
+      if (country) {
+        filtered = filtered.filter(t => t.country === country);
+      }
+      if (search) {
+        filtered = filtered.filter(t => t.name.toLowerCase().includes(search));
+      }
+      if (sort === "priceLow") filtered.sort((a,b) => a.price - b.price);
+      if (sort === "priceHigh") filtered.sort((a,b) => b.price - a.price);
+      if (sort === "qualityHigh") filtered.sort((a,b) => b.quality - a.quality);
+      if (sort === "qualityLow") filtered.sort((a,b) => a.quality - b.quality);
+
+      renderCards(filtered);
+    }
+
+    countryFilter.addEventListener("change", applyFilters);
+    document.getElementById("sortFilter").addEventListener("change", applyFilters);
+    document.getElementById("searchBox").addEventListener("input", applyFilters);
+
+    function resetFilters() {
+      countryFilter.value = "";
+      document.getElementById("sortFilter").value = "";
+      document.getElementById("searchBox").value = "";
+      renderCards(transports);
+    }
+
+    // scroll to top
+    const scrollBtn = document.getElementById("scrollTopBtn");
+    window.onscroll = function() {
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        scrollBtn.style.display = "block";
+      } else {
+        scrollBtn.style.display = "none";
+      }
+    };
+    function scrollToTop() {
+      window.scrollTo({top: 0, behavior: "smooth"});
+    }
+
+     // Current page ka naam nikalna
+  const currentPath = window.location.pathname.split("/").pop();
+
+  // Sare navbar links lena
+  const navLinks = document.querySelectorAll(".navbar .nav-link");
+
+  navLinks.forEach(link => {
+    // Agar href match kare current page se -> active class lagao
+    if (link.getAttribute("href") === currentPath || 
+        (currentPath === "" && link.getAttribute("href") === "index.html")) {
+      link.classList.add("active");
+    }
+  });
+  </script>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/transport.js"></script>
+</body>
+</html>

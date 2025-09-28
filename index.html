@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderNest - Your Ultimate Travel Companion</title>
+    <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+   <!-- Bootstrap Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm">
+  <div class="container">
+    
+    
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="images/travel logo.png" alt="Logo" style="width: 75px;">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3">
+        <li class="nav-item">
+          <a class="nav-link active" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="destinations.html">Destinations</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="tours.html">Tours</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="accommodations.html">Hotels</a>
+        </li>
+       
+        <li class="nav-item">
+          <a class="nav-link" href="transport.html">Transport</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="feedback.html">Feedback</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="chat.html">ChatBot</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+      </ul>
+      <a href="tripplanner.html" class="btn-secondary">Trip Planner</a>
+
+    </div>
+  </div>
+</nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+  <div class="hero-wrapper">
+    <div class="hero-content">
+      <h1>Discover Your Next <span style="color: #0891b2;">Adventure</span></h1>
+      <p>
+        Explore amazing destinations, find perfect accommodations,
+        and create unforgettable memories with Travel Smart
+      </p>
+
+      <div class="search-form">
+        <div class="search-field">
+          <i class="fas fa-map-marker-alt"></i>
+          <input type="text" id="destination-search" placeholder="Where do you want to go?">
+        </div>
+        <div class="search-field">
+          <i class="fas fa-calendar"></i>
+          <input type="date" id="departure-date">
+        </div>
+        <div class="search-field">
+          <i class="fas fa-calendar"></i>
+          <input type="date" id="return-date">
+        </div>
+        <div class="search-field">
+          <i class="fas fa-users"></i>
+          <select id="travelers">
+            <option value="1">1 Traveler</option>
+            <option value="2">2 Travelers</option>
+            <option value="3">3 Travelers</option>
+            <option value="4">4+ Travelers</option>
+          </select>
+        </div>
+        <button class="search-btn" onclick="performSearch()">
+          <i class="fas fa-search"></i>
+          Search
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Side: Image -->
+    <div class="hero-image">
+      <img src="images/beautiful.jpg" alt="Beautiful tropical destination">
+    </div>
+  </div>
+</section>
+
+<!-- Packages Section -->
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-3" style="color:#123c69;">Explore, Book & Enjoy</h2>
+    <p class="text-muted mb-5">Find the best destinations, exciting tours, and comfortable hotels for your journey.</p>
+    
+    <div class="row g-4">
+
+      <!-- Destination Card -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <img src="images/destination.jpg" class="card-img-top" alt="Destinations">
+          <div class="card-body">
+            <h5 class="card-title fw-bold" style="color:#123c69;">Top Destinations</h5>
+            <p class="card-text text-muted">Discover breathtaking destinations around the world with our expert travel guides.</p>
+            <a href="destinations.html" class="btn btn-primary">View Destinations</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tours Card -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <img src="images/tour.jpg" class="card-img-top" alt="Tours">
+          <div class="card-body">
+            <h5 class="card-title fw-bold" style="color:#123c69;">Exciting Tours</h5>
+            <p class="card-text text-muted">Choose from adventure, cultural, and luxury tours designed for unforgettable memories.</p>
+            <a href="tours.html" class="btn btn-primary">Explore Tours</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hotels Card -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <img src="images/hotel.jpg" class="card-img-top" alt="Hotels">
+          <div class="card-body">
+            <h5 class="card-title fw-bold" style="color:#123c69;">Comfortable Hotels</h5>
+            <p class="card-text text-muted">Stay in handpicked hotels offering comfort, convenience, and world-class service.</p>
+            <a href="accommodations.html" class="btn btn-primary">Find Hotels</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- map explorer -->
+
+<div class="container py-5">
+    <h2 class="text-center mb-4">🗺️ Travel Map Explorer</h2>
+    <div class="row">
+      <div class="col-md-6 mx-auto text-center">
+        <input type="text" id="country-input" class="form-control mb-3" placeholder="Enter a country name...">
+        <button class="btn btn-primary w-100" onclick="exploreCountry()">Explore</button>
+        <div id="result" class="mt-4"></div>
+      </div>
+    </div>
+  </div>
+
+    <!-- Featured Destinations -->
+    <section class="featured-destinations">
+        <div class="container">
+            <h2>Popular Destinations</h2>
+            <p>Discover the world's most amazing places</p>
+            
+            <div class="destinations-grid" id="featured-destinations">
+                <!-- Destinations will be loaded dynamically -->
+            </div>
+            
+            <div class="view-all">
+                <a href="destinations.html" class="btn-secondary">View All Destinations</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose-us">
+        <div class="container">
+            <h2>Why Choose <span style="color: #0891b2;">Travel Smart?</span></h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-globe"></i>
+                    <h3>Global Coverage</h3>
+                    <p>Access to destinations worldwide with comprehensive travel information</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>Best Prices</h3>
+                    <p>Compare prices across multiple providers to find the best deals</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-headset"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock customer support for all your travel needs</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Secure Booking</h3>
+                    <p>Safe and secure booking process with trusted payment methods</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+<section class="py-5 px-4">
+  <div class="container">
+    <!-- Section Heading -->
+    <h1 class="text-center fw-bold mb-5 display-5">
+      Explore <span style="color:#0891b2;">by Interest</span>
+    </h1>
+
+    <!-- Card Grid -->
+    <div class="row g-4">
+
+      <!-- Card 1 -->
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="gallery-card position-relative overflow-hidden rounded shadow-lg">
+          <img src="images/adventure.jpg" class="img-fluid w-100 h-100 object-fit-cover" alt="Adventure">
+          <div class="overlay d-flex align-items-center justify-content-center">
+            <h2 class="text-white fw-bold fs-3">Adventure</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="gallery-card position-relative overflow-hidden rounded shadow-lg">
+          <img src="images/honeymoon.jpg" class="img-fluid w-100 h-100 object-fit-cover" alt="Honeymoon">
+          <div class="overlay d-flex align-items-center justify-content-center">
+            <h2 class="text-white fw-bold fs-3">Honeymoon</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="gallery-card position-relative overflow-hidden rounded shadow-lg">
+          <img src="images/familytrip.jpg" class="img-fluid w-100 h-100 object-fit-cover" alt="Family Trips">
+          <div class="overlay d-flex align-items-center justify-content-center">
+            <h2 class="text-white fw-bold fs-3">Family Trips</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="gallery-card position-relative overflow-hidden rounded shadow-lg">
+          <img src="images/beach.jpg" class="img-fluid w-100 h-100 object-fit-cover" alt="Beach Vacations">
+          <div class="overlay d-flex align-items-center justify-content-center">
+            <h2 class="text-white fw-bold fs-3">Beach Vacations</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="gallery-card position-relative overflow-hidden rounded shadow-lg">
+          <img src="images/historical.jpg" class="img-fluid w-100 h-100 object-fit-cover" alt="Historical Tours">
+          <div class="overlay d-flex align-items-center justify-content-center">
+            <h2 class="text-white fw-bold fs-3">Historical Tours</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="gallery-card position-relative overflow-hidden rounded shadow-lg">
+          <img src="images/nature.jpg" class="img-fluid w-100 h-100 object-fit-cover" alt="Nature Escapes">
+          <div class="overlay d-flex align-items-center justify-content-center">
+            <h2 class="text-white fw-bold fs-3">Nature Escapes</h2>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+    <!-- collaboration -->
+         <section class="partners">
+  <div class="container">
+    <h2>Our <span style="color: #0891b2;">Partners</span></h2>
+    <p class="partners-subtitle">
+      We collaborate with leading airlines, hotels, and agencies worldwide
+    </p>
+
+    <div class="partners-logos">
+      <div class="partner-card">
+        <img src="images/emirates.jpg" alt="Emirates Airlines" />
+        <p class="partner-name">Emirates Airlines</p>
+      </div>
+      <div class="partner-card">
+        <img src="images/qatarairway.jpg" alt="Qatar Airways" />
+        <p class="partner-name">Qatar Airways</p>
+      </div>
+      <div class="partner-card">
+        <img src="images/hilton.jpg" alt="Hilton Hotels" />
+        <p class="partner-name">Hilton Hotels</p>
+      </div>
+      <div class="partner-card">
+        <img src="images/marriot.jpeg" alt="Marriott Hotels" />
+        <p class="partner-name">Marriott Hotels</p>
+      </div>
+      <div class="partner-card">
+        <img src="images/tripadvisor.jpg" alt="TripAdvisor" />
+        <p class="partner-name">TripAdvisor</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews Section -->
+<section class="reviews py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5 fw-bold">What Our Travelers Say</h2>
+
+    <div id="reviewsCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+      <div class="carousel-inner">
+
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <div class="row g-4 justify-content-center">
+            <div class="col-md-4 col-sm-12">
+              <div class="review-card p-4 shadow rounded bg-white h-100 text-center">
+                <p class="mb-3">"Amazing Europe tour! Friendly guides and great food."</p>
+                <div class="review-footer">
+                  <h5 class="fw-bold mb-1">Ali Khan</h5>
+                  <small class="text-muted d-block mb-2">Islamabad, PK</small>
+                  <div class="stars text-warning fs-5">★★★★☆</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 col-sm-12">
+              <div class="review-card p-4 shadow rounded bg-white h-100 text-center">
+                <p class="mb-3">"I enjoyed every bit of the Thailand adventure. Highly recommend!"</p>
+                <div class="review-footer">
+                  <h5 class="fw-bold mb-1">Sara Ali</h5>
+                  <small class="text-muted d-block mb-2">Karachi, PK</small>
+                  <div class="stars text-warning fs-5">★★★★★</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 col-sm-12">
+              <div class="review-card p-4 shadow rounded bg-white h-100 text-center">
+                <p class="mb-3">"Best honeymoon package ever! Everything was dreamy."</p>
+                <div class="review-footer">
+                  <h5 class="fw-bold mb-1">Zoya Sheikh</h5>
+                  <small class="text-muted d-block mb-2">Lahore, PK</small>
+                  <div class="stars text-warning fs-5">★★★★★</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <div class="row g-4 justify-content-center">
+            <div class="col-md-4 col-sm-12">
+              <div class="review-card p-4 shadow rounded bg-white h-100 text-center">
+                <p class="mb-3">"Smooth booking process and 24/7 support, loved it!"</p>
+                <div class="review-footer">
+                  <h5 class="fw-bold mb-1">David Miller</h5>
+                  <small class="text-muted d-block mb-2">London, UK</small>
+                  <div class="stars text-warning fs-5">★★★★☆</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 col-sm-12">
+              <div class="review-card p-4 shadow rounded bg-white h-100 text-center">
+                <p class="mb-3">"Perfect trip with friends to Dubai. Very budget friendly."</p>
+                <div class="review-footer">
+                  <h5 class="fw-bold mb-1">Rida Hassan</h5>
+                  <small class="text-muted d-block mb-2">Dubai, UAE</small>
+                  <div class="stars text-warning fs-5">★★★★☆</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 col-sm-12">
+              <div class="review-card p-4 shadow rounded bg-white h-100 text-center">
+                <p class="mb-3">"Wonderful service! Will plan next vacation with them again."</p>
+                <div class="review-footer">
+                  <h5 class="fw-bold mb-1">Mehmood Raza</h5>
+                  <small class="text-muted d-block mb-2">Doha, Qatar</small>
+                  <div class="stars text-warning fs-5">★★★★★</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Carousel Controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon bg-dark rounded-circle p-3"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon bg-dark rounded-circle p-3"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="py-5 position-relative" style="background: rgba(8,145,178,0.8); backdrop-filter: blur(8px);">
+  <div class="container">
+    <div class="row align-items-center text-center text-md-start">
+      
+      <!-- Heading -->
+      <div class="col-md-4 mb-4 mb-md-0">
+        <h2 class="fw-bold text-white display-6">
+          GET MY BEST TIPS SENT <br class="d-none d-md-block"> STRAIGHT TO YOU!
+        </h2>
+      </div>
+      
+      <!-- Form -->
+      <div class="col-md-8">
+        <form id="newsletterForm" class="row g-2 justify-content-center justify-content-md-start needs-validation" novalidate>
+          
+          <!-- First Name -->
+          <div class="col-12 col-md">
+            <input type="text" class="form-control rounded-3 shadow-sm newsletter-input" 
+                   placeholder="First Name" required pattern="^[A-Za-z\s]+$">
+            <div class="invalid-feedback text-start">
+              Please enter a valid first name (letters only).
+            </div>
+          </div>
+          
+          <!-- Email -->
+          <div class="col-12 col-md">
+            <input type="email" class="form-control rounded-3 shadow-sm newsletter-input" 
+                   placeholder="Email Address" required>
+            <div class="invalid-feedback text-start">
+              Please enter a valid email address.
+            </div>
+          </div>
+          
+          <!-- Submit Button -->
+          <div class="col-12 col-md-auto">
+            <button type="submit" 
+              class="btn fw-bold text-white rounded-3 px-4 py-2 w-100 w-md-auto newsletter-btn">
+              SEND ME TIPS
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Success Modal -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center p-4">
+      <h4 class="text-success mb-3">✅ Successfully Subscribed!</h4>
+      <p>You have successfully subscribed to our newsletter.</p>
+      <button type="button" class="btn btn-primary mt-3" data-bs-dismiss="modal">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Scroll to top -->
+  <button id="scrollTopBtn" onclick="scrollToTop()" class="btn btn-primary rounded-circle shadow">
+    ⬆
+  </button>
+   <!-- Footer Start -->
+<footer class=" text-white mt-5">
+  <div class="container py-5">
+
+    <div class="row text-center text-md-start align-items-start mb-4">
+      
+      <!-- Logo -->
+      <div class="col-md-4 mb-4">
+        <img src="images/travel logo.png" alt="WanderNest Logo" class="img-fluid" style="max-height: 200px;">
+      </div>
+
+      <!-- About -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase fw-semibold mb-3 text-dark">About WanderNest</h5>
+        <p>
+          WanderNest is your go-to travel agency for unforgettable getaways. 
+          From scenic escapes to city adventures, we plan every detail so you 
+          can travel stress-free and create lasting memories.
+        </p>
+        <p class="mt-2"><strong>Shop Timing:</strong> Mon - Sat: 10:00 AM - 9:00 PM</p>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-4 mb-4">
+        <h5 class="text-uppercase fw-semibold mb-3 text-dark">Contact Information</h5>
+        <p>📍 123 Market Street, Lahore, Pakistan</p>
+        <p>📞 +92 313 4589123</p>
+        <p>✉️ support@wandernest.com</p>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <div class="row text-center text-md-start">
+      
+      <!-- Customer Service -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Company</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+          <li><a href="#" class="text-white text-decoration-none">About</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Legal</h6>
+        <ul class="list-unstyled">
+          <li><a href="transport.html" class="text-white text-decoration-none">Transport</a></li>
+          <li><a href="privacy.html" class="text-white text-decoration-none">Privacy Policy</a></li>
+                    <li><a href="sitemap.html" class="text-white text-decoration-none">SiteMap</a></li>
+
+        </ul>
+      </div>
+
+      <!-- Categories -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Explore</h6>
+        <ul class="list-unstyled">
+          <li><a href="destinations.html" class="text-white text-decoration-none">Destinations</a></li>
+          <li><a href="tours.html" class="text-white text-decoration-none">Tour</a></li>
+          <li><a href="accommodations.html" class="text-white text-decoration-none">Hotels</a></li>
+        </ul>
+      </div>
+
+      <!-- Connect -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold mb-2 text-dark">Connect With Us</h6>
+        <ul class="list-unstyled">
+          <li><a href="mailto:support@wandernest.com" class="text-white text-decoration-none">Email: support@wandernest.com</a></li>
+          <li>Phone: +92 313 4589123</li>
+          <li>Facebook | Instagram | Twitter</li>
+          <li>Live Chat (10 AM - 9 PM)</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <div class="text-center">
+      <p class="mb-0 small">&copy; 2025 WanderNest. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+<!-- Footer End -->
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+  (function () {
+    'use strict'
+    const form = document.getElementById('newsletterForm');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        event.stopPropagation();
+        form.classList.add('was-validated');
+      } else {
+        // Show Bootstrap modal on success
+        const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+        successModal.show();
+        form.reset();
+        form.classList.remove('was-validated');
+      }
+    }, false);
+  })()
+
+  document.addEventListener("DOMContentLoaded", () => {
+  const searchInput = document.getElementById("search-input");
+
+  searchInput.addEventListener("input", () => {
+    const query = searchInput.value.toLowerCase();
+
+    // select all cards on the page
+    const allCards = document.querySelectorAll(".card"); // change selector if your cards use a different class
+
+    allCards.forEach(card => {
+      // Get card text (like title or description)
+      const cardText = card.textContent.toLowerCase();
+
+      if(cardText.includes(query)){
+        card.style.display = "block"; // show card if it matches
+      } else {
+        card.style.display = "none"; // hide card if it doesn't match
+      }
+    });
+  });
+});
+
+ // Current page ka naam nikalna
+  const currentPath = window.location.pathname.split("/").pop();
+
+  // Sare navbar links lena
+  const navLinks = document.querySelectorAll(".navbar .nav-link");
+
+  navLinks.forEach(link => {
+    // Agar href match kare current page se -> active class lagao
+    if (link.getAttribute("href") === currentPath || 
+        (currentPath === "" && link.getAttribute("href") === "index.html")) {
+      link.classList.add("active");
+    }
+  });
+ async function exploreCountry() {
+      const countryName = document.getElementById("country-input").value.trim();
+      const resultDiv = document.getElementById("result");
+
+      if (!countryName) {
+        resultDiv.innerHTML = `<p class="text-danger">⚠️ Please enter a country name</p>`;
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://restcountries.com/v3.1/name/${countryName}?fullText=true`);
+        const data = await res.json();
+        const country = data[0];
+
+        const googleMap = `https://www.google.com/maps?q=${country.latlng[0]},${country.latlng[1]}&output=embed`;
+
+        resultDiv.innerHTML = `
+          <div class="card-pro p-3">
+            <img src="${country.flags.svg}" alt="Flag" class="flag-img mx-auto d-block">
+            <h4>${country.name.common}</h4>
+            <p><strong>Capital:</strong> ${country.capital ? country.capital[0] : "N/A"}</p>
+            <p><strong>Region:</strong> ${country.region}</p>
+            <p><strong>Population:</strong> ${country.population.toLocaleString()}</p>
+            <iframe src="${googleMap}" loading="lazy"></iframe>
+            <p class="mt-3"><strong>Nearby Countries:</strong> ${country.borders ? country.borders.join(", ") : "None"}</p>
+          </div>
+        `;
+      } catch (error) {
+        resultDiv.innerHTML = `<p class="text-danger">❌ Country not found or error fetching data</p>`;
+      }
+    }
+    // scroll to top
+    const scrollBtn = document.getElementById("scrollTopBtn");
+    window.onscroll = function() {
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        scrollBtn.style.display = "block";
+      } else {
+        scrollBtn.style.display = "none";
+      }
+    };
+    function scrollToTop() {
+      window.scrollTo({top: 0, behavior: "smooth"});
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+[
+  {
+    "id": 1,
+    "name": "Bali, Indonesia",
+    "description": "Experience the perfect blend of culture, nature, and relaxation in this tropical paradise.",
+    "price": 899,
+    "rating": 4.8,
+    "image": "images/beach.jpg",
+    "category": "Beach",
+    "duration": "7 days",
+    "activities": ["Temple visits", "Beach relaxation", "Rice terrace tours", "Traditional cooking classes"],
+    "attractions": ["Tanah Lot Temple", "Ubud Rice Terraces", "Mount Batur", "Seminyak Beach"],
+    "accommodations": [
+      {
+        "name": "Luxury Beach Resort",
+        "type": "Resort",
+        "rating": 5,
+        "amenities": ["Pool", "Spa", "Beach access", "Restaurant"]
+      },
+      {
+        "name": "Boutique Villa",
+        "type": "Villa",
+        "rating": 4.5,
+        "amenities": ["Private pool", "Kitchen", "Garden", "WiFi"]
+      }
+    ],
+    "transport": {
+      "flights": {
+        "from": "Jakarta",
+        "duration": "1.5 hours",
+        "price": 150
+      },
+      "airport": "Ngurah Rai International Airport",
+      "localTransport": ["Taxi", "Scooter rental", "Private driver"]
+    }
+  },
+  {
+    "id": 2,
+    "name": "Paris, France",
+    "description": "Discover the city of love with its iconic landmarks, world-class museums, and exquisite cuisine.",
+    "price": 1299,
+    "rating": 4.9,
+    "image": "images/paris.jpg",
+    "category": "City",
+    "duration": "5 days",
+    "activities": ["Museum tours", "Seine river cruise", "Wine tasting", "Shopping"],
+    "attractions": ["Eiffel Tower", "Louvre Museum", "Notre-Dame Cathedral", "Champs-Élysées"],
+    "accommodations": [
+      {
+        "name": "Historic Hotel",
+        "type": "Hotel",
+        "rating": 4.8,
+        "amenities": ["Concierge", "Restaurant", "Bar", "WiFi"]
+      },
+      {
+        "name": "Modern Apartment",
+        "type": "Apartment",
+        "rating": 4.3,
+        "amenities": ["Kitchen", "Balcony", "WiFi", "Washing machine"]
+      }
+    ],
+    "transport": {
+      "flights": {
+        "from": "London",
+        "duration": "1.5 hours",
+        "price": 200
+      },
+      "airport": "Charles de Gaulle Airport",
+      "localTransport": ["Metro", "Bus", "Taxi", "Bike rental"]
+    }
+  },
+  {
+    "id": 3,
+    "name": "Tokyo, Japan",
+    "description": "Immerse yourself in the fascinating blend of traditional culture and cutting-edge technology.",
+    "price": 1599,
+    "rating": 4.7,
+    "image": "images/tokyo.jpg",
+    "category": "City",
+    "duration": "8 days",
+    "activities": ["Temple visits", "Sushi making", "Shopping", "Karaoke"],
+    "attractions": ["Senso-ji Temple", "Tokyo Skytree", "Shibuya Crossing", "Imperial Palace"],
+    "accommodations": [
+      {
+        "name": "Traditional Ryokan",
+        "type": "Ryokan",
+        "rating": 4.9,
+        "amenities": ["Hot springs", "Traditional meals", "Tatami rooms", "Garden"]
+      },
+      {
+        "name": "Modern Hotel",
+        "type": "Hotel",
+        "rating": 4.6,
+        "amenities": ["Gym", "Restaurant", "Bar", "City views"]
+      }
+    ],
+    "transport": {
+      "flights": {
+        "from": "Seoul",
+        "duration": "2 hours",
+        "price": 300
+      },
+      "airport": "Narita International Airport",
+      "localTransport": ["JR Train", "Subway", "Bus", "Taxi"]
+    }
+  },
+  {
+    "id": 4,
+    "name": "Santorini, Greece",
+    "description": "Experience breathtaking sunsets, white-washed buildings, and crystal-clear waters.",
+    "price": 1099,
+    "rating": 4.8,
+    "image": "/placeholder.svg?height=300&width=400",
+    "category": "Beach",
+    "duration": "6 days",
+    "activities": ["Sunset viewing", "Wine tasting", "Beach relaxation", "Boat tours"],
+    "attractions": ["Oia Village", "Red Beach", "Akrotiri Archaeological Site", "Fira Town"],
+    "accommodations": [
+      {
+        "name": "Cliffside Resort",
+        "type": "Resort",
+        "rating": 4.9,
+        "amenities": ["Infinity pool", "Spa", "Sea views", "Restaurant"]
+      },
+      {
+        "name": "Traditional Cave House",
+        "type": "Cave House",
+        "rating": 4.4,
+        "amenities": ["Terrace", "Kitchen", "WiFi", "Traditional decor"]
+      }
+    ],
+    "transport": {
+      "flights": {
+        "from": "Athens",
+        "duration": "45 minutes",
+        "price": 120
+      },
+      "airport": "Santorini Airport",
+      "localTransport": ["Bus", "Taxi", "ATV rental", "Walking"]
+    }
+  },
+  {
+    "id": 5,
+    "name": "Machu Picchu, Peru",
+    "description": "Discover the ancient Incan citadel high in the Andes mountains.",
+    "price": 1399,
+    "rating": 4.9,
+    "image": "/placeholder.svg?height=300&width=400",
+    "category": "Adventure",
+    "duration": "4 days",
+    "activities": ["Hiking", "Archaeological tours", "Photography", "Cultural experiences"],
+    "attractions": ["Machu Picchu Citadel", "Huayna Picchu", "Sacred Valley", "Ollantaytambo"],
+    "accommodations": [
+      {
+        "name": "Mountain Lodge",
+        "type": "Lodge",
+        "rating": 4.5,
+        "amenities": ["Mountain views", "Restaurant", "Guided tours", "WiFi"]
+      },
+      {
+        "name": "Eco Hotel",
+        "type": "Hotel",
+        "rating": 4.3,
+        "amenities": ["Sustainable practices", "Local cuisine", "Garden", "Library"]
+      }
+    ],
+    "transport": {
+      "flights": {
+        "from": "Lima",
+        "duration": "1.5 hours",
+        "price": 180
+      },
+      "airport": "Alejandro Velasco Astete International Airport",
+      "localTransport": ["Train", "Bus", "Taxi", "Hiking"]
+    }
+  },
+  {
+    "id": 6,
+    "name": "Dubai, UAE",
+    "description": "Experience luxury, modern architecture, and desert adventures in this cosmopolitan city.",
+    "price": 1199,
+    "rating": 4.6,
+    "image": "/placeholder.svg?height=300&width=400",
+    "category": "City",
+    "duration": "5 days",
+    "activities": ["Desert safari", "Shopping", "Skydiving", "Fine dining"],
+    "attractions": ["Burj Khalifa", "Dubai Mall", "Palm Jumeirah", "Dubai Marina"],
+    "accommodations": [
+      {
+        "name": "Luxury Hotel",
+        "type": "Hotel",
+        "rating": 5,
+        "amenities": ["Pool", "Spa", "Multiple restaurants", "Beach access"]
+      },
+      {
+        "name": "Desert Resort",
+        "type": "Resort",
+        "rating": 4.7,
+        "amenities": ["Desert views", "Camel rides", "Traditional dining", "Spa"]
+      }
+    ],
+    "transport": {
+      "flights": {
+        "from": "Mumbai",
+        "duration": "3 hours",
+        "price": 250
+      },
+      "airport": "Dubai International Airport",
+      "localTransport": ["Metro", "Taxi", "Bus", "Car rental"]
+    }
+  }
+]
